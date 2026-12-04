@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ACoolioDude's own web</title>
+  <link rel="icon" type="image/png" href="src/icon.png">
+  <style>
+    :root {
+      --bg-grad: linear-gradient(160deg, #0D211A 0%, #24624B 100%);
+      --bar: rgba(13, 33, 26, 0.92);
+      --text: #d6dcd9;
+      --muted: #8a9693;
+      --accent: #66dbb0;
+      --accent-dark: #03332a;
+      --accent2: #f2a58c;
+    }
+
+    :root[data-theme="light"] {
+      --bg-grad: linear-gradient(160deg, #eef8f3 0%, #bfe6d4 100%);
+      --bar: rgba(238, 248, 243, 0.92);
+      --text: #1d2624;
+      --muted: #5c6866;
+      --accent: #1f9e75;
+      --accent-dark: #ffffff;
+      --accent2: #d9775b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg-grad);
+      color: var(--text);
+      font-family: "JetBrains Mono", "Fira Code", monospace;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .top {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 14px 20px;
+      background: var(--bar);
+      backdrop-filter: blur(6px);
+    }
+
+    .top-right {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .name {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      font-family: system-ui, sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .icon {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+    }
+
+    .toggle {
+      background: none;
+      border: 1px solid var(--muted);
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.9rem;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .toggle:hover { color: var(--text); border-color: var(--text); }
+
+    .side-btn {
+      color: var(--accent2);
+      border: 1px solid var(--accent2);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+
+    main {
+      width: 100%;
+      max-width: 560px;
+      padding: 88px 20px 48px;
+    }
+
+    .photo {
+      width: 100%;
+      aspect-ratio: 4 / 4.2;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      margin-top: 16px;
+    }
+
+    h1 {
+      color: var(--accent);
+      font-family: system-ui, sans-serif;
+      font-size: clamp(64px, 18vw, 96px);
+      font-weight: 700;
+      line-height: 1;
+      margin: 32px 0 24px;
+    }
+
+    p {
+      font-size: 1.05rem;
+      margin-bottom: 32px;
+    }
+
+    footer {
+      margin-top: 48px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .side-btn,
+    .toggle {
+      white-space: nowrap;
+    }
+
+    @media (max-width: 600px) {
+    .top {
+      padding: 12px 14px;
+      gap: 6px;
+    }
+
+    .name {
+      font-size: 1rem;
+    }
+
+    .icon {
+      width: 28px;
+      height: 28px;
+    }
+
+    .side-btn,
+    .toggle {
+      padding: 5px 10px;
+      font-size: 0.85rem;
+    }
+  }
+  </style>
+  <link rel="stylesheet" href="socials.css">
+</head>
+<body>
+  <div class="top">
+    <span class="name">
+      <img class="icon" src="src/icon.png" alt="">
+      acooliodude
+    </span>
+    <div class="top-right">
+      <button class="toggle" id="theme-toggle" aria-label="Toggle light and dark theme">Light</button>
+      <a class="side-btn" href="usage.html">What I use</a>
+    </div>
+  </div>
+
+  <main>
+    <img class="photo" src="src/makima.png" alt="Makima">
+
+    <h1>Hello!</h1>
+
+    <p>
+      A 18 years old from Serbia who
+      uses Linux and loves to do
+      programming and so on
+    </p>
+
+    <div id="socials"></div>
+
+    <footer>2026 @ACoolioDude</footer>
+  </main>
+
+  <script>
+    fetch("socials.html")
+      .then(r => r.text())
+      .then(html => { document.getElementById("socials").innerHTML = html; });
+
+    const root = document.documentElement;
+    const button = document.getElementById("theme-toggle");
+
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      button.textContent = theme === "dark" ? "Light" : "Dark";
+    }
+
+    const saved = localStorage.getItem("theme");
+    const preferred = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    applyTheme(saved || preferred);
+
+    button.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      localStorage.setItem("theme", next);
+      applyTheme(next);
+    });
+  </script>
+</body>
+</html>
