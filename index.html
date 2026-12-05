@@ -52,11 +52,10 @@
       top: 0;
       left: 0;
       right: 0;
-      z-index: 10;
+      z-index: 20;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
       padding: 14px 20px;
       background: var(--bar);
       backdrop-filter: blur(6px);
@@ -80,28 +79,6 @@
       object-fit: contain;
     }
 
-    .top-right {
-      flex: 1 1 auto;
-      min-width: 0;
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      gap: 8px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      padding-bottom: 2px;
-    }
-
-    .top-right::-webkit-scrollbar {
-      display: none;
-    }
-
-    .top-right > * {
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
-
     .toggle {
       background: none;
       border: 1px solid var(--muted);
@@ -111,6 +88,7 @@
       padding: 6px 14px;
       border-radius: 8px;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .toggle:hover { color: var(--text); border-color: var(--text); }
@@ -122,24 +100,57 @@
       border-radius: 8px;
       font-size: 0.9rem;
       text-decoration: none;
+      white-space: nowrap;
     }
 
     .overlay-btn {
       color: #c4a7e7;
-      border: 1px solid var(--accent2);
-      padding: 6px 14px;
-      border-radius: 8px;
-      font-size: 0.9rem;
       border-color: #c4a7e7;
     }
 
     :root[data-theme="light"] .overlay-btn {
       color: #7a5bb0;
+      border-color: #7a5bb0;
+    }
+
+    /* Dropdown menu */
+    .menu {
+      position: relative;
+    }
+
+    .menu summary {
+      list-style: none;
+      cursor: pointer;
+      color: var(--accent2);
       border: 1px solid var(--accent2);
       padding: 6px 14px;
       border-radius: 8px;
       font-size: 0.9rem;
-      border-color: #7a5bb0;
+    }
+
+    .menu summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .menu-panel {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 180px;
+      padding: 10px;
+      background: var(--bar);
+      border: 1px solid var(--muted);
+      border-radius: 8px;
+      backdrop-filter: blur(6px);
+    }
+
+    .menu-panel .toggle,
+    .menu-panel .side-btn {
+      width: 100%;
+      text-align: left;
     }
 
     main {
@@ -181,29 +192,15 @@
     @media (max-width: 600px) {
       .top {
         padding: 10px 12px;
-        gap: 8px;
-        overflow: hidden;
       }
 
       .name {
         font-size: 0.95rem;
-        gap: 6px;
       }
 
       .icon {
         width: 28px;
         height: 28px;
-      }
-
-      .top-right {
-        justify-content: flex-start;
-        padding: 2px 0;
-      }
-
-      .toggle,
-      .side-btn {
-        padding: 5px 10px;
-        font-size: 0.85rem;
       }
     }
   </style>
@@ -215,11 +212,14 @@
       <img class="icon" src="src/icons/icon.png" alt="">
       acooliodude
     </span>
-    <div class="top-right">
-      <button class="toggle" id="theme-toggle" aria-label="Toggle light and dark theme">Light</button>
-      <a class="side-btn" href="usage/">What I use</a>
-      <a class="side-btn overlay-btn" href="overlay/">Gentoo Overlay</a>
-    </div>
+    <details class="menu">
+      <summary>Menu</summary>
+      <div class="menu-panel">
+        <button class="toggle" id="theme-toggle" aria-label="Toggle light and dark theme">Light</button>
+        <a class="side-btn" href="usage/">What I use</a>
+        <a class="side-btn overlay-btn" href="overlay/">Gentoo Overlay</a>
+      </div>
+    </details>
   </div>
 
   <main>
