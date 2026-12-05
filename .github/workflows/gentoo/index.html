@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:site_name" content="ACoolioDude">
+  <meta property="og:title" content="ACoolioDude's personal website">
+  <meta property="og:description" content="What i use as daily?">
+  <title>My Gentoo overlay | ACoolioDude</title>
+  <link rel="icon" type="image/png" href="src/icons/icon.png">
+  <style>
+    :root {
+      --bg-grad: linear-gradient(160deg, #0D211A 0%, #24624B 100%);
+      --bar: rgba(13, 33, 26, 0.92);
+      --text: #d6dcd9;
+      --muted: #8a9693;
+      --accent: #66dbb0;
+      --accent2: #f2a58c;
+    }
+    :root[data-theme="light"] {
+      --bg-grad: linear-gradient(160deg, #eef8f3 0%, #bfe6d4 100%);
+      --bar: rgba(238, 248, 243, 0.92);
+      --text: #1d2624;
+      --muted: #5c6866;
+      --accent: #1f9e75;
+      --accent2: #d9775b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-grad);
+      color: var(--text);
+      font-family: "JetBrains Mono", "Fira Code", monospace;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .top {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 20px; background: var(--bar); backdrop-filter: blur(6px);
+    }
+    .back, .repo-link {
+      color: var(--accent2); text-decoration: none;
+      border: 1px solid var(--accent2); padding: 6px 14px; border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    main { max-width: 720px; margin: 0 auto; padding: 88px 20px 48px; }
+    h1 {
+      color: var(--accent); font-family: system-ui, sans-serif;
+      font-size: 2.5rem; font-weight: 700; margin-bottom: 8px;
+    }
+    .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 32px; }
+    .category { color: var(--accent); font-size: 0.8rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.05em; margin: 28px 0 8px; }
+    .pkg {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--muted);
+    }
+    .pkg a { color: var(--text); text-decoration: none; }
+    .pkg a:hover { color: var(--accent); }
+    .versions { color: var(--muted); font-size: 0.9rem; text-align: right; }
+    footer { margin-top: 48px; font-size: 0.9rem; color: var(--muted); text-align: center; }
+    .error { color: var(--accent2); }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <a class="back" href="../">← Back</a>
+    <a class="repo-link" href="https://codeberg.org/ACoolioDude/acooliodude-overlay">Codeberg repo</a>
+  </div>
+
+  <main>
+    <h1>Gentoo ebuilds</h1>
+    <p class="meta" id="meta">Loading…</p>
+    <div id="list"></div>
+    <footer>2026 @ACoolioDude</footer>
+  </main>
+
+  <script>
+    const repo = "https://codeberg.org/ACoolioDude/acooliodude-overlay";
+
+    fetch("ebuilds.json")
+      .then(r => r.json())
+      .then(data => {
+        document.getElementById("meta").textContent =
+          `${data.packages.length} packages · updated ${data.updated}`;
+
+        const list = document.getElementById("list");
+        let current = null;
+        for (const p of data.packages) {
+          if (p.category !== current) {
+            current = p.category;
+            const h = document.createElement("div");
+            h.className = "category";
+            h.textContent = current;
+            list.appendChild(h);
+          }
+          const row = document.createElement("div");
+          row.className = "pkg";
+          const link = document.createElement("a");
+          link.href = `${repo}/src/branch/main/${p.category}/${p.package}`;
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.textContent = p.package;
+          const versions = document.createElement("span");
+          versions.className = "versions";
+          versions.textContent = p.versions.join(", ");
+          row.append(link, versions);
+          list.appendChild(row);
+        }
+      })
+      .catch(() => {
+        document.getElementById("meta").innerHTML =
+          '<span class="error">Could not load ebuilds.json.</span>';
+      });
+  </script>
+</body>
+</html>

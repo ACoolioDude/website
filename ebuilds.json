@@ -1,0 +1,288 @@
+{
+  "updated": "2026-12-05 12:43 UTC",
+  "repo": "https://codeberg.org/ACoolioDude/acooliodude-overlay",
+  "packages": [
+    {
+      "category": "app-admin",
+      "package": "capsudo",
+      "versions": [
+        "0.1.3",
+        "9999"
+      ]
+    },
+    {
+      "category": "app-misc",
+      "package": "dripfetch",
+      "versions": [
+        "0.5.0",
+        "9999"
+      ]
+    },
+    {
+      "category": "app-misc",
+      "package": "haxefetch",
+      "versions": [
+        "1.0.0",
+        "1.1.0",
+        "9999"
+      ]
+    },
+    {
+      "category": "app-misc",
+      "package": "lavat",
+      "versions": [
+        "3.0.0",
+        "9999"
+      ]
+    },
+    {
+      "category": "app-misc",
+      "package": "sfetch",
+      "versions": [
+        "0.1.5",
+        "9999"
+      ]
+    },
+    {
+      "category": "fnf-engines",
+      "package": "codename-engine",
+      "versions": [
+        "1.0.1"
+      ]
+    },
+    {
+      "category": "fnf-engines",
+      "package": "psych-engine",
+      "versions": [
+        "1.0.4"
+      ]
+    },
+    {
+      "category": "games-action",
+      "package": "blockbench-bin",
+      "versions": [
+        "5.2.2"
+      ]
+    },
+    {
+      "category": "games-action",
+      "package": "classicube",
+      "versions": [
+        "1.4.0",
+        "9999"
+      ]
+    },
+    {
+      "category": "games-action",
+      "package": "cubyz-bin",
+      "versions": [
+        "0.4.2"
+      ]
+    },
+    {
+      "category": "games-action",
+      "package": "horizon-launcher-bin",
+      "versions": [
+        "0.2.58"
+      ]
+    },
+    {
+      "category": "games-action",
+      "package": "mineimator-bin",
+      "versions": [
+        "2.0.2"
+      ]
+    },
+    {
+      "category": "games-action",
+      "package": "survivalcraft-api",
+      "versions": [
+        "1.9.5.1",
+        "9999"
+      ]
+    },
+    {
+      "category": "games-board",
+      "package": "chess-tui",
+      "versions": [
+        "2.9.0",
+        "9999"
+      ]
+    },
+    {
+      "category": "games-emulation",
+      "package": "any-ps5",
+      "versions": [
+        "9999"
+      ]
+    },
+    {
+      "category": "gui-apps",
+      "package": "mangobar",
+      "versions": [
+        "0.2.2",
+        "9999"
+      ]
+    },
+    {
+      "category": "gui-apps",
+      "package": "miru",
+      "versions": [
+        "0.12.0",
+        "0.13.0",
+        "0.14.0",
+        "0.15.0",
+        "9999"
+      ]
+    },
+    {
+      "category": "gui-apps",
+      "package": "ratty",
+      "versions": [
+        "0.6.0",
+        "9999"
+      ]
+    },
+    {
+      "category": "gui-apps",
+      "package": "sway-contrib",
+      "versions": [
+        "1.11",
+        "9999"
+      ]
+    },
+    {
+      "category": "gui-apps",
+      "package": "wayfreeze",
+      "versions": [
+        "9999"
+      ]
+    },
+    {
+      "category": "gui-apps",
+      "package": "whisker",
+      "versions": [
+        "9999"
+      ]
+    },
+    {
+      "category": "gui-apps",
+      "package": "whisker-cli",
+      "versions": [
+        "9999"
+      ]
+    },
+    {
+      "category": "gui-wm",
+      "package": "oxwc",
+      "versions": [
+        "9999"
+      ]
+    },
+    {
+      "category": "gui-wm",
+      "package": "rrwm",
+      "versions": [
+        "0.1.3",
+        "9999"
+      ]
+    },
+    {
+      "category": "gui-wm",
+      "package": "volare",
+      "versions": [
+        "1.9.0.0",
+        "9999"
+      ]
+    },
+    {
+      "category": "media-gfx",
+      "package": "artcraft-launcher",
+      "versions": [
+        "0.19.2"
+      ]
+    },
+    {
+      "category": "media-sound",
+      "package": "metrolist-desktop-bin",
+      "versions": [
+        "14.0.1"
+      ]
+    },
+    {
+      "category": "media-sound",
+      "package": "moosicpalyer",
+      "versions": [
+        "9999"
+      ]
+    },
+    {
+      "category": "media-sound",
+      "package": "soundconverter",
+      "versions": [
+        "4.1.3",
+        "9999"
+      ]
+    },
+    {
+      "category": "media-video",
+      "package": "shotcut",
+      "versions": [
+        "26.9.27"
+      ]
+    },
+    {
+      "category": "net-im",
+      "package": "fluxer-bin",
+      "versions": [
+        "2026.1124.64728-r1"
+      ]
+    },
+    {
+      "category": "sys-apps",
+      "package": "pkgit",
+      "versions": [
+        "1.1.3",
+        "9999"
+      ]
+    },
+    {
+      "category": "sys-apps",
+      "package": "portage-hx",
+      "versions": [
+        "9999"
+      ]
+    },
+    {
+      "category": "sys-apps",
+      "package": "portage-search-tv",
+      "versions": [
+        "9999"
+      ]
+    },
+    {
+      "category": "sys-process",
+      "package": "bottom",
+      "versions": [
+        "0.15.0",
+        "9999"
+      ]
+    },
+    {
+      "category": "x11-misc",
+      "package": "gtk-nocsd",
+      "versions": [
+        "4.8",
+        "9999"
+      ]
+    },
+    {
+      "category": "x11-wm",
+      "package": "sxwm",
+      "versions": [
+        "1.8",
+        "9999"
+      ]
+    }
+  ]
+}
