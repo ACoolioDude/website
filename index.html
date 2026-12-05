@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#66dbb0">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="src/icons/icon.png">
-  
+
   <style>
     :root {
       --bg-grad: linear-gradient(160deg, #0D211A 0%, #24624B 100%);
@@ -62,16 +62,11 @@
       backdrop-filter: blur(6px);
     }
 
-    .top-right {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
     .name {
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
       color: var(--text);
       font-family: system-ui, sans-serif;
       font-size: 1.1rem;
@@ -83,6 +78,28 @@
       width: 36px;
       height: 36px;
       object-fit: contain;
+    }
+
+    .top-right {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .top-right::-webkit-scrollbar {
+      display: none;
+    }
+
+    .top-right > * {
+      flex-shrink: 0;
+      white-space: nowrap;
     }
 
     .toggle {
@@ -143,32 +160,34 @@
       text-align: center;
     }
 
-    .side-btn,
-    .toggle {
-      white-space: nowrap;
-    }
-
     @media (max-width: 600px) {
-    .top {
-      padding: 12px 14px;
-      gap: 6px;
-    }
+      .top {
+        padding: 10px 12px;
+        gap: 8px;
+        overflow: hidden;
+      }
 
-    .name {
-      font-size: 1rem;
-    }
+      .name {
+        font-size: 0.95rem;
+        gap: 6px;
+      }
 
-    .icon {
-      width: 28px;
-      height: 28px;
-    }
+      .icon {
+        width: 28px;
+        height: 28px;
+      }
 
-    .side-btn,
-    .toggle {
-      padding: 5px 10px;
-      font-size: 0.85rem;
+      .top-right {
+        justify-content: flex-start;
+        padding: 2px 0;
+      }
+
+      .toggle,
+      .side-btn {
+        padding: 5px 10px;
+        font-size: 0.85rem;
+      }
     }
-  }
   </style>
   <link rel="stylesheet" href="socials.css">
 </head>
