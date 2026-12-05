@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta property="og:site_name" content="ACoolioDude">
   <meta property="og:title" content="ACoolioDude's personal website">
-  <meta property="og:description" content="My custom Gentoo overlay?">
+  <meta property="og:description" content="My custom Gentoo overlay">
   <meta property="og:url" content="https://acooliodude.dev/overlay/">
   <meta property="og:image" content="https://acooliodude.dev/src/bg/embed-overlay.png">
+  <meta name="theme-color" content="#24624B">
   <title>My Gentoo overlay | ACoolioDude</title>
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="src/icons/icon.png">
   <style>
     :root {
@@ -34,6 +36,21 @@
       font-family: "JetBrains Mono", "Fira Code", monospace;
       line-height: 1.6;
       min-height: 100vh;
+    }
+    .name {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      font-family: system-ui, sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .icon {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
     }
     .top {
       position: fixed; top: 0; left: 0; right: 0; z-index: 10;
@@ -66,6 +83,10 @@
 </head>
 <body>
   <div class="top">
+    <span class="name">
+      <img class="icon" src="/src/icons/icon.png" alt="">
+      acooliodude
+    </span>
     <a class="back" href="../">← Back</a>
   </div>
 

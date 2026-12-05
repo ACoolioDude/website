@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch the list of ebuilds from the Codeberg overlay and write ebuilds.json."""
+"""Fetch the list of ebuilds from Codeberg overlay."""
 import json
 import urllib.parse
 import urllib.request

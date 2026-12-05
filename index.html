@@ -124,6 +124,24 @@
       text-decoration: none;
     }
 
+    .overlay-btn {
+      color: #c4a7e7;
+      border: 1px solid var(--accent2);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      border-color: #c4a7e7;
+    }
+
+    :root[data-theme="light"] .overlay-btn {
+      color: #7a5bb0;
+      border: 1px solid var(--accent2);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      border-color: #7a5bb0;
+    }
+
     main {
       width: 100%;
       max-width: 560px;
@@ -200,7 +218,7 @@
     <div class="top-right">
       <button class="toggle" id="theme-toggle" aria-label="Toggle light and dark theme">Light</button>
       <a class="side-btn" href="usage/">What I use</a>
-      <a class="side-btn" href="overlay/">Gentoo Overlay</a>
+      <a class="side-btn overlay-btn" href="overlay/">Gentoo Overlay</a>
     </div>
   </div>
 
