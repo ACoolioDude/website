@@ -58,7 +58,6 @@
       justify-content: space-between;
       padding: 14px 20px;
       background: var(--bar);
-      backdrop-filter: blur(6px);
     }
 
     .name {
@@ -132,24 +131,81 @@
     }
 
     .menu-panel {
-      position: absolute;
+      position: fixed;
+      top: 0;
       right: 0;
-      top: calc(100% + 8px);
+      bottom: 0;
+      width: min(300px, 85vw);
+      padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      min-width: 180px;
-      padding: 10px;
-      background: var(--bar);
-      border: 1px solid var(--muted);
-      border-radius: 8px;
-      backdrop-filter: blur(6px);
+      gap: 16px;
+      background: #0D211A;
+      border-left: 1px solid var(--accent);
+      box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.55);
     }
 
-    .menu-panel .toggle,
-    .menu-panel .side-btn {
+    :root[data-theme="light"] .menu-panel {
+      background: #eef8f3;
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--muted);
+    }
+
+    .drawer-name {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-family: system-ui, sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.8rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .drawer-nav {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer-nav > * {
+      display: block;
       width: 100%;
       text-align: left;
+      background: none;
+      border: 1px solid var(--muted);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 8px;
+      font-family: "JetBrains Mono", "Fira Code", monospace;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .drawer-nav .toggle { color: var(--muted); }
+    .drawer-nav .toggle:hover { color: var(--text); border-color: var(--text); }
+
+    .drawer-nav .side-btn { color: var(--accent2); border-color: var(--accent2); }
+    .drawer-nav .overlay-btn { color: #c4a7e7; border-color: #c4a7e7; }
+
+    :root[data-theme="light"] .drawer-nav .overlay-btn {
+      color: #7a5bb0;
+      border-color: #7a5bb0;
     }
 
     main {
@@ -214,9 +270,18 @@
     <details class="menu">
       <summary>Menu</summary>
       <div class="menu-panel">
-        <button class="toggle" id="theme-toggle" aria-label="Toggle light and dark theme">Light</button>
-        <a class="side-btn" href="usage/">What I use</a>
-        <a class="side-btn overlay-btn" href="overlay/">Gentoo Overlay</a>
+        <div class="drawer-head">
+          <span class="drawer-name">
+            <img class="icon" src="src/icons/icon.png" alt="">
+            acooliodude
+          </span>
+          <button type="button" class="close-btn" aria-label="Close menu">×</button>
+        </div>
+        <nav class="drawer-nav">
+          <button class="toggle" id="theme-toggle" aria-label="Toggle light and dark theme">Light</button>
+          <a class="side-btn" href="usage/">What I use</a>
+          <a class="side-btn overlay-btn" href="overlay/">Gentoo overlay</a>
+        </nav>
       </div>
     </details>
   </div>
@@ -258,6 +323,10 @@
       const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       localStorage.setItem("theme", next);
       applyTheme(next);
+    });
+
+    document.querySelector(".close-btn").addEventListener("click", () => {
+      document.querySelector(".menu").open = false;
     });
   </script>
 </body>
