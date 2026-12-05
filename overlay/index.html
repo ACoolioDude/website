@@ -78,7 +78,7 @@
   <script>
     const repo = "https://codeberg.org/ACoolioDude/acooliodude-overlay";
 
-    fetch("ebuilds.json")
+    fetch("/ebuilds.json")
       .then(r => r.json())
       .then(data => {
         document.getElementById("meta").textContent =
