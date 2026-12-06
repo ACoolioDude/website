@@ -256,6 +256,12 @@
       margin-bottom: 20px;
     }
 
+    html.panel-open,
+    html.panel-open body {
+      overflow: hidden;
+      height: 100%;
+    }
+
     @media (max-width: 600px) {
     .top {
       padding: 10px 12px;
@@ -307,6 +313,19 @@
       panel.showModal();
       panel.scrollTop = 0;
     }
+
+    const root = document.documentElement;
+
+    panel.addEventListener("close", () => root.classList.remove("panel-open"));
+    async function openPost(file) {
+      const html = await fetch(file).then(r => r.text());
+      body.innerHTML = html;
+      panel.showModal();
+      root.classList.add("panel-open");
+      panel.scrollTop = 0;
+    }
+
+    document.getElementById("close-post").addEventListener("click", () => panel.close());
 
     fetch("posts.json")
       .then(r => r.json())
