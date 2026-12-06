@@ -135,6 +135,16 @@
       word-break: break-word;
     }
 
+    .uses a.val {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .uses a.val:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
     .note {
       margin-top: 40px;
       font-size: 0.95rem;
@@ -191,37 +201,42 @@
       <li>
         <img src="/src/icons/arch.png" alt="Arch Linux">
         <span class="cat">OS</span>
-        <span class="val">Arch Linux</span>
+        <a class="val" href="https://archlinux.org" target="_blank" rel="noopener">Arch Linux</a>
       </li>
       <li>
-        <img src="/src/icons/umbriel.svg" alt="Umbriel">
-        <span class="cat">WM</span>
-        <span class="val">Umbriel</span>
+        <img src="https://docs.noctalia.dev/umbriel.svg" alt="Umbriel">
+        <span class="cat">WC</span>
+        <a class="val" href="https://docs.noctalia.dev/umbriel/" target="_blank" rel="noopener">Umbriel</a>
+      </li>
+      <li>
+        <img src="https://docs.noctalia.dev/noctalia.svg" alt="Noctalia">
+        <span class="cat">Shell</span>
+        <a class="val" href="https://docs.noctalia.dev/noctalia/" target="_blank" rel="noopener">Noctalia</a>
       </li>
       <li>
         <img src="/src/icons/foot.png" alt="Foot">
         <span class="cat">Terminal</span>
-        <span class="val">Foot</span>
+        <a class="val" href="https://codeberg.org/dnkl/foot" target="_blank" rel="noopener">Foot</a>
       </li>
       <li>
-        <img src="/src/icons/fish.png" alt="Fish">
+        <img src="https://fishshell.com/assets/img/Terminal_Logo_CRT_4.svg" alt="Fish">
         <span class="cat">Shell</span>
-        <span class="val">Fish</span>
+        <a class="val" href="https://fishshell.com/" target="_blank" rel="noopener">Fish</a>
       </li>
       <li>
-        <img src="/src/icons/codium.svg" alt="VSCodium">
+        <img src="https://vscodium.com/img/codium_cnl.svg" alt="VSCodium">
         <span class="cat">Editor</span>
-        <span class="val">VSCodium</span>
+        <a class="val" href="https://vscodium.com/" target="_blank" rel="noopener">VSCodium</a>
       </li>
       <li>
-        <img src="/src/icons/helium.png" alt="Helium">
+        <img src="https://helium.computer/favicon.png" alt="Helium">
         <span class="cat">Browser</span>
-        <span class="val">Helium</span>
+          <a class="val" href="https://helium.computer/" target="_blank" rel="noopener">Helium</a>
       </li>
       <li>
         <img src="/src/icons/thunar.png" alt="Thunar">
-        <span class="cat">Files</span>
-        <span class="val">Thunar</span>
+        <span class="cat">File manager</span>
+        <a class="val" href="https://docs.xfce.org/xfce/thunar/start" target="_blank" rel="noopener">Thunar</a>
       </li>
     </ul>
 

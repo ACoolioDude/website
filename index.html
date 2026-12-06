@@ -37,6 +37,20 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html {
+      scrollbar-gutter: stable;
+    }
+
+    html.menu-open,
+    html.menu-open body {
+      overflow: hidden;
+      height: 100%;
+    }
+
+    html.menu-open main {
+      pointer-events: none;
+    }
+
     body {
       background: var(--bg-grad);
       color: var(--text);
@@ -69,7 +83,6 @@
       font-family: system-ui, sans-serif;
       font-size: 1.1rem;
       font-weight: 600;
-      text-decoration: none;
     }
 
     .icon {
@@ -135,6 +148,7 @@
       top: 0;
       right: 0;
       bottom: 0;
+      z-index: 16;
       width: min(300px, 85vw);
       padding: 20px;
       display: flex;
@@ -142,11 +156,23 @@
       gap: 16px;
       background: #0D211A;
       border-left: 1px solid var(--accent);
-      box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.55);
     }
 
     :root[data-theme="light"] .menu-panel {
       background: #eef8f3;
+    }
+
+    .menu-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.3);
+      z-index: 15;
+      pointer-events: none;
+    }
+
+    .menu[open] .menu-backdrop {
+      display: block;
     }
 
     .drawer-head {
@@ -179,6 +205,11 @@
     .drawer-nav {
       display: flex;
       flex-direction: column;
+      pointer-events: none;
+    }
+
+    .menu-panel.hovered .drawer-nav {
+      pointer-events: auto;
     }
 
     .drawer-nav > * {
@@ -197,15 +228,27 @@
       cursor: pointer;
     }
 
-    .drawer-nav .toggle { color: var(--muted); }
-    .drawer-nav .toggle:hover { color: var(--text); border-color: var(--text); }
+    .drawer-nav .side-btn { border-color: var(--accent2); }
+    .drawer-nav .overlay-btn { border-color: #c4a7e7; }
 
-    .drawer-nav .side-btn { color: var(--accent2); border-color: var(--accent2); }
-    .drawer-nav .overlay-btn { color: #c4a7e7; border-color: #c4a7e7; }
+    .drawer-nav .toggle:hover {
+      color: var(--text);
+      border-color: var(--text);
+    }
 
-    :root[data-theme="light"] .drawer-nav .overlay-btn {
-      color: #7a5bb0;
-      border-color: #7a5bb0;
+    .drawer-nav .side-btn:hover {
+      color: var(--text);
+      border-color: var(--text);
+    }
+
+    .drawer-nav .overlay-btn:hover {
+      color: #e0cffa;
+      border-color: var(--text);
+    }
+
+    :root[data-theme="light"] .drawer-nav .overlay-btn:hover {
+      color: #4e3a82;
+      border-color: var(--text);
     }
 
     main {
@@ -269,6 +312,7 @@
     </span>
     <details class="menu">
       <summary>Menu</summary>
+      <div class="menu-backdrop"></div>
       <div class="menu-panel">
         <div class="drawer-head">
           <span class="drawer-name">
@@ -325,9 +369,25 @@
       applyTheme(next);
     });
 
+    const menu = document.querySelector(".menu");
+
     document.querySelector(".close-btn").addEventListener("click", () => {
-      document.querySelector(".menu").open = false;
+      menu.open = false;
     });
+
+    menu.addEventListener("toggle", () => {
+      root.classList.toggle("menu-open", menu.open);
+    });
+
+    document.querySelectorAll(".drawer-nav a").forEach(link => {
+      link.addEventListener("click", () => {
+        menu.open = false;
+      });
+    });
+
+    const panel = document.querySelector(".menu-panel");
+    panel.addEventListener("mouseenter", () => panel.classList.add("hovered"));
+    panel.addEventListener("mouseleave", () => panel.classList.remove("hovered"));
   </script>
 </body>
 </html>
