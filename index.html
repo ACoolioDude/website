@@ -115,6 +115,11 @@
       white-space: nowrap;
     }
 
+    .blog-btn {
+      color: #005892;
+      border-color: #005892;
+    }
+
     .overlay-btn {
       color: #c4a7e7;
       border-color: #c4a7e7;
@@ -123,6 +128,11 @@
     :root[data-theme="light"] .overlay-btn {
       color: #7a5bb0;
       border-color: #7a5bb0;
+    }
+
+    :root[data-theme="light"] .blog-btn {
+      color: #0099ff;
+      border-color: #0099ff;
     }
 
     .menu {
@@ -229,6 +239,7 @@
     }
 
     .drawer-nav .side-btn { border-color: var(--accent2); }
+    .drawer-nav .blog-btn { border-color: #005892; }
     .drawer-nav .overlay-btn { border-color: #c4a7e7; }
 
     .drawer-nav .toggle:hover {
@@ -247,6 +258,16 @@
     }
 
     :root[data-theme="light"] .drawer-nav .overlay-btn:hover {
+      color: #4e3a82;
+      border-color: var(--text);
+    }
+
+    .drawer-nav .blog-btn:hover {
+      color: #e0cffa;
+      border-color: var(--text);
+    }
+
+    :root[data-theme="light"] .drawer-nav .blog-btn:hover {
       color: #4e3a82;
       border-color: var(--text);
     }
@@ -302,7 +323,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="socials.css">
+  <link rel="stylesheet" href="social/socials.css">
 </head>
 <body>
   <div class="top">
@@ -323,6 +344,7 @@
         </div>
         <nav class="drawer-nav">
           <button class="toggle" id="theme-toggle" aria-label="Toggle light and dark theme">Light</button>
+          <a class="side-btn blog-btn" href="blogs/">Blog</a>
           <a class="side-btn" href="usage/">What I use</a>
           <a class="side-btn overlay-btn" href="overlay/">Gentoo overlay</a>
         </nav>
@@ -347,7 +369,7 @@
   </main>
 
   <script>
-    fetch("socials.html")
+    fetch("social/socials.html")
       .then(r => r.text())
       .then(html => { document.getElementById("socials").innerHTML = html; });
 

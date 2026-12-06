@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:site_name" content="ACoolioDude">
+  <meta property="og:title" content="ACoolioDude's personal website">
+  <meta property="og:description" content="Read blogs anytime">
+  <meta property="og:url" content="https://acooliodude.dev/blogs/">
+  <meta property="og:image" content="https://acooliodude.dev/src/bg/embed.png">
+  <meta name="theme-color" content="#24624B">
+  <title>My blogs | ACoolioDude</title>
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="src/icons/icon.png">
+  <style>
+    :root {
+      --bg-grad: linear-gradient(160deg, #0D211A 0%, #24624B 100%);
+      --bar: rgba(13, 33, 26, 0.92);
+      --panel: #0D211A;
+      --text: #d6dcd9;
+      --muted: #8a9693;
+      --accent: #66dbb0;
+      --accent2: #f2a58c;
+      --line: rgba(214, 220, 217, 0.15);
+    }
+
+    :root[data-theme="light"] {
+      --bg-grad: linear-gradient(160deg, #eef8f3 0%, #bfe6d4 100%);
+      --bar: rgba(238, 248, 243, 0.92);
+      --panel: #eef8f3;
+      --text: #1d2624;
+      --muted: #5c6866;
+      --accent: #1f9e75;
+      --accent2: #d9775b;
+      --line: rgba(29, 38, 36, 0.15);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg-grad);
+      color: var(--text);
+      font-family: "JetBrains Mono", "Fira Code", monospace;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .top {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: var(--bar);
+    }
+
+    .name {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      font-family: system-ui, sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .icon {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+    }
+
+    .back {
+      display: inline-block;
+      color: var(--accent2);
+      border: 1px solid var(--accent2);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 0.9rem;
+      text-decoration: none;
+      white-space: nowrap;
+      background: none;
+      cursor: pointer;
+    }
+
+    main {
+      width: 100%;
+      max-width: 640px;
+      padding: 88px 20px 48px;
+    }
+
+    h1 {
+      font-family: system-ui, sans-serif;
+      font-size: 2.6rem;
+      font-weight: 700;
+      margin-bottom: 32px;
+    }
+
+    .ic {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .card {
+      display: block;
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      color: var(--text);
+      background: color-mix(in srgb, var(--text) 3%, transparent);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 16px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+
+    .card:hover { border-color: var(--accent); }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px 16px;
+    }
+
+    .card-title {
+      font-family: system-ui, sans-serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      line-height: 1.3;
+      max-width: 60%;
+    }
+
+    .card-date {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .card-sub {
+      margin-top: 14px;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    footer {
+      margin-top: 48px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    dialog {
+      margin: 0 0 0 auto;
+      width: min(680px, 100vw);
+      height: 100vh;
+      max-height: 100vh;
+      padding: 0;
+      border: none;
+      border-left: 1px solid var(--accent);
+      background: var(--panel);
+      color: var(--text);
+    }
+
+    dialog::backdrop {
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    .post img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      margin: 24px 0;
+    }
+
+    .post figcaption {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: -12px;
+      margin-bottom: 24px;
+    }
+
+    .sheet-top {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      display: flex;
+      padding: 16px 24px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .post { padding: 28px 28px 72px; }
+
+    .post h1 {
+      font-family: system-ui, sans-serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .post-sub {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .post-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 32px;
+    }
+
+    .post-meta span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .post h2 {
+      font-family: system-ui, sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 36px 0 16px;
+    }
+
+    .post p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 600px) {
+    .top {
+      padding: 10px 12px;
+    }
+
+    main {
+      padding: 88px 16px 40px;
+    }
+
+    .card { padding: 20px; }
+    .card-title { max-width: 100%; }
+    .post { padding: 24px 20px 64px; }
+  }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <span class="name">
+      <img class="icon" src="/src/icons/icon.png" alt="">
+      acooliodude
+    </span>
+    <a class="back" href="../">← Back</a>
+  </div>
+
+  <main>
+    <h1>Blog</h1>
+    <div id="posts"></div>
+    <footer>2026 @ACoolioDude</footer>
+  </main>
+
+  <dialog id="post-panel">
+    <div class="sheet-top">
+      <button class="back" id="close-post" type="button">← Blog</button>
+    </div>
+    <article class="post" id="post-body"></article>
+  </dialog>
+
+  <script>
+    const ICON_CAL = '<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>';
+
+    const panel = document.getElementById("post-panel");
+    const body = document.getElementById("post-body");
+
+    document.getElementById("close-post").addEventListener("click", () => panel.close());
+
+    async function openPost(file) {
+      const html = await fetch(file).then(r => r.text());
+      body.innerHTML = html;
+      panel.showModal();
+      panel.scrollTop = 0;
+    }
+
+    fetch("posts.json")
+      .then(r => r.json())
+      .then(posts => {
+        const list = document.getElementById("posts");
+        for (const p of posts) {
+          const card = document.createElement("button");
+          card.className = "card";
+          card.type = "button";
+          card.innerHTML = `
+            <div class="card-top">
+              <span class="card-title"></span>
+              <span class="card-date">${ICON_CAL}<span></span></span>
+            </div>
+            <p class="card-sub"></p>
+          `;
+          card.querySelector(".card-title").textContent = p.title;
+          card.querySelector(".card-date span").textContent = p.date;
+          card.querySelector(".card-sub").textContent = p.summary;
+          card.addEventListener("click", () => openPost(p.file));
+          list.appendChild(card);
+        }
+      })
+      .catch(() => {
+        document.getElementById("posts").textContent = "Could not load posts.";
+      });
+  </script>
+</body>
+</html>
