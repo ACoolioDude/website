@@ -1,5 +1,12 @@
 [
   {
+    "title": "Second blog",
+    "summary": "The actual blog this time.",
+    "date": "December 6th 2026",
+    "readTime": "A 2 minute reading",
+    "file": "posts/post2.html"
+  },
+  {
     "title": "First blog",
     "summary": "First ever made blog.",
     "date": "December 6th 2026",
