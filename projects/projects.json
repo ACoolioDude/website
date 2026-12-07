@@ -1,0 +1,18 @@
+[
+  {
+    "name": "Haxefetch",
+    "image": "https://haxe.org/img/haxe-logo.svg",
+    "desc": "A fetch program written in Haxe.",
+    "tags": ["haxe", "system", "information", "linux"],
+    "status": "active",
+    "url": "https://github.com/Sbinator-hub/Haxefetch"
+  },
+  {
+    "name": "Portage Haxe",
+    "image": "https://www.gentoo.org/assets/img/logo/gentoo-3d-small.png",
+    "desc": "A attempt to rewrite Portage (a package manager for Gentoo) in Haxe.",
+    "tags": ["haxe", "cli", "gentoo", "portage"],
+    "status": "active",
+    "url": "https://gitbtw.com/acooliodude/portage-hx"
+  }
+]

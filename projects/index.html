@@ -7,7 +7,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ACoolioDude">
   <meta property="og:title" content="ACoolioDude's personal website">
-  <meta property="og:description" content="My own projectse!">
+  <meta property="og:description" content="My own projects!">
   <meta property="og:url" content="https://acooliodude.dev/projects/">
   <meta property="og:image" content="https://acooliodude.dev/src/bg/embed.png">
   <meta name="theme-color" content="#24624B">
@@ -22,6 +22,7 @@
       --muted: #8a9693;
       --accent: #66dbb0;
       --accent2: #f2a58c;
+      --line: rgba(214, 220, 217, 0.15);
     }
 
     :root[data-theme="light"] {
@@ -31,6 +32,7 @@
       --muted: #5c6866;
       --accent: #1f9e75;
       --accent2: #d9775b;
+      --line: rgba(29, 38, 36, 0.15);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -89,6 +91,71 @@
       cursor: pointer;
     }
 
+    main {
+      width: 100%;
+      max-width: 760px;
+      padding: 120px 20px 96px;
+    }
+
+    h1 {
+      color: var(--accent);
+      font-family: system-ui, sans-serif;
+      font-size: 2.6rem;
+      font-weight: 700;
+      margin-bottom: 32px;
+    }
+
+    .row {
+      display: block;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .row:hover .row-name { color: var(--accent); }
+
+    .row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .row-name {
+      font-family: system-ui, sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .row-num {
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-right: 10px;
+    }
+
+    .status {
+      font-size: 0.8rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .status.active { color: var(--accent); }
+
+    .row-desc {
+      color: var(--text);
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+
+    .tags {
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 8px;
+    }
+
+    .empty { color: var(--muted); }
+
     footer {
       position: fixed;
       bottom: 16px;
@@ -98,6 +165,19 @@
       color: var(--muted);
       text-align: center;
       pointer-events: none;
+    }
+
+    .row-thumb {
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .row-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
     @media (max-width: 600px) {
@@ -113,11 +193,23 @@
         width: 28px;
         height: 28px;
       }
+
+      main {
+        padding: 110px 16px 96px;
+      }
+
+      h1 {
+        font-size: 2.1rem;
+      }
+
+      .row-name {
+        font-size: 1.05rem;
+      }
     }
   </style>
 </head>
 <body>
-    <div class="top">
+  <div class="top">
     <span class="name">
       <img class="icon" src="/src/icons/icon.png" alt="">
       acooliodude
@@ -126,7 +218,58 @@
   </div>
 
   <main>
-    <footer>2026 @ACoolioDude</footer>
+    <h1>Projects</h1>
+    <div class="list" id="list"></div>
   </main>
+
+  <footer>2026 @ACoolioDude</footer>
+
+  <script>
+    fetch("projects.json")
+      .then(r => r.json())
+      .then(projects => {
+        const list = document.getElementById("list");
+        if (!projects.length) {
+          list.innerHTML = '<p class="empty">No projects yet.</p>';
+          return;
+        }
+        for (const p of projects) {
+          const a = document.createElement("a");
+          a.className = "row";
+          a.href = p.url;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.innerHTML = `
+            <div class="row-top">
+            <div class="row-head">
+              <img class="row-thumb" alt="">
+              <span class="row-name"></span>
+            </div>
+            <span class="status"></span>
+          </div>
+          <div class="row-desc"></div>
+          <div class="tags"></div>
+        `;
+
+        const thumb = a.querySelector(".row-thumb");
+        if (p.image) {
+          thumb.src = p.image;
+          thumb.alt = p.name;
+        } else {
+          thumb.remove();
+        }
+        a.querySelector(".row-name").textContent = p.name;
+        const st = a.querySelector(".status");
+        st.textContent = p.status;
+        st.classList.add(p.status === "active" ? "active" : "inactive");
+        a.querySelector(".row-desc").textContent = p.desc;
+        a.querySelector(".tags").textContent = p.tags.join(" · ");
+          list.appendChild(a);
+        }
+      })
+      .catch(() => {
+        document.getElementById("list").textContent = "Could not load projects.json.";
+      });
+  </script>
 </body>
 </html>
