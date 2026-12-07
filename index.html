@@ -12,7 +12,7 @@
   <meta property="og:image" content="https://acooliodude.dev/src/bg/embed.png">
   <meta name="theme-color" content="#66dbb0">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/png" href="src/icons/icon.png">
+  <link rel="icon" type="image/png" href="/src/icons/icon.png">
 
   <style>
     :root {
@@ -39,12 +39,16 @@
 
     html {
       scrollbar-gutter: stable;
+      background: var(--bg-grad);
+      background-attachment: fixed;
+      min-height: 100%;
     }
 
-    html.menu-open,
     html.menu-open body {
-      overflow: hidden;
-      height: 100%;
+      position: fixed;
+      left: 0;
+      right: 0;
+      width: 100%;
     }
 
     html.menu-open main {
@@ -52,9 +56,8 @@
     }
 
     body {
-      background: var(--bg-grad);
       color: var(--text);
-      font-family: "JetBrains Mono", "Fira Code", monospace;
+      font-family: "Maple Mono", "Fira Code", monospace;
       line-height: 1.6;
       min-height: 100vh;
       display: flex;
@@ -125,14 +128,24 @@
       border-color: #c4a7e7;
     }
 
+    .project-btn {
+      color: #106641;
+      border-color: #106641;
+    }
+
     :root[data-theme="light"] .overlay-btn {
       color: #7a5bb0;
       border-color: #7a5bb0;
     }
 
+    :root[data-theme="light"] .project-btn {
+      color: #7a5bb0;
+      border-color: #7a5bb0;
+    }
+
     :root[data-theme="light"] .blog-btn {
-      color: #0099ff;
-      border-color: #0099ff;
+      color: #106641;
+      border-color: #106641;
     }
 
     .menu {
@@ -241,6 +254,8 @@
     .drawer-nav .side-btn { border-color: var(--accent2); }
     .drawer-nav .blog-btn { border-color: #005892; }
     .drawer-nav .overlay-btn { border-color: #c4a7e7; }
+    .drawer-nav .project-btn { border-color: #106641; }
+
 
     .drawer-nav .toggle:hover {
       color: var(--text);
@@ -258,6 +273,16 @@
     }
 
     :root[data-theme="light"] .drawer-nav .overlay-btn:hover {
+      color: #4e3a82;
+      border-color: var(--text);
+    }
+
+    .drawer-nav .project-btn:hover {
+      color: #e0cffa;
+      border-color: var(--text);
+    }
+
+    :root[data-theme="light"] .drawer-nav .project-btn:hover {
       color: #4e3a82;
       border-color: var(--text);
     }
@@ -347,6 +372,7 @@
           <a class="side-btn blog-btn" href="blogs/">Blog</a>
           <a class="side-btn" href="usage/">What I use</a>
           <a class="side-btn overlay-btn" href="overlay/">Gentoo overlay</a>
+          <a class="side-btn project-btn" href="projects/">My projects</a>
         </nav>
       </div>
     </details>
@@ -397,8 +423,18 @@
       menu.open = false;
     });
 
+    let savedScrollY = 0;
+
     menu.addEventListener("toggle", () => {
-      root.classList.toggle("menu-open", menu.open);
+      if (menu.open) {
+        savedScrollY = window.scrollY;
+        root.classList.add("menu-open");
+        document.body.style.top = `-${savedScrollY}px`;
+      } else {
+        root.classList.remove("menu-open");
+        document.body.style.top = "";
+        window.scrollTo(0, savedScrollY);
+      }
     });
 
     document.querySelectorAll(".drawer-nav a").forEach(link => {
