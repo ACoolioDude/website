@@ -9,31 +9,34 @@
   <meta property="og:url" content="https://acooliodude.dev/overlay/">
   <meta property="og:image" content="https://acooliodude.dev/src/bg/embed-overlay.png">
   <meta name="theme-color" content="#24624B">
-  <title>Gentoo overlay | ACoolioDude</title>
+  <title>My Gentoo overlay | ACoolioDude</title>
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="/src/icons/icon.png">
   <style>
     :root {
       --bg-grad: linear-gradient(160deg, #0D211A 0%, #24624B 100%);
-      --base: #0D211A;
       --bar: rgba(13, 33, 26, 0.92);
-      --panel: rgba(255, 255, 255, 0.04);
       --text: #d6dcd9;
       --muted: #8a9693;
       --accent: #66dbb0;
+      --accent-dark: #03332a;
       --accent2: #f2a58c;
-      --line: rgba(214, 220, 217, 0.15);
+      --base: #0D211A;
+      --bar: rgba(13, 33, 26, 0.7);
+      --drawer: rgba(13, 33, 26, 0.75);
     }
+
     :root[data-theme="light"] {
       --bg-grad: linear-gradient(160deg, #eef8f3 0%, #bfe6d4 100%);
-      --base: #eef8f3;
       --bar: rgba(238, 248, 243, 0.92);
-      --panel: rgba(0, 0, 0, 0.04);
       --text: #1d2624;
       --muted: #5c6866;
       --accent: #1f9e75;
+      --accent-dark: #ffffff;
       --accent2: #d9775b;
-      --line: rgba(29, 38, 36, 0.15);
+      --base: #eef8f3;
+      --bar: rgba(238, 248, 243, 0.7);
+      --drawer: rgba(238, 248, 243, 0.75);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -54,10 +57,28 @@
     }
 
     .top {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 20;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 14px 20px; background: var(--bar);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      isolation: isolate;
     }
+
+    .top::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--bar);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: -1;
+    }
+
     .name {
       display: flex; align-items: center; gap: 8px;
       color: var(--text); font-family: system-ui, sans-serif;
@@ -208,15 +229,20 @@
     let updated = "";
 
     fetch("ebuilds.json")
-      .then(r => r.json())
-      .then(data => {
-        all = data.packages;
-        updated = data.updated;
-        render();
-      })
-      .catch(() => {
+    .then(r => r.json())
+    .then(data => { 
+      all = data.packages; 
+      updated = data.updated;
+      render();
+    }).catch(() => {
         meta.textContent = "Could not load ebuilds.json.";
-      });
+    });
+
+    (function () {
+      const saved = localStorage.getItem("theme");
+      const preferred = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", saved || preferred);
+    })();
 
     search.addEventListener("input", render);
   </script>

@@ -21,8 +21,11 @@
       --text: #d6dcd9;
       --muted: #8a9693;
       --accent: #66dbb0;
+      --accent-dark: #03332a;
       --accent2: #f2a58c;
-      --line: rgba(214, 220, 217, 0.15);
+      --base: #0D211A;
+      --bar: rgba(13, 33, 26, 0.7);
+      --drawer: rgba(13, 33, 26, 0.75);
     }
 
     :root[data-theme="light"] {
@@ -31,8 +34,11 @@
       --text: #1d2624;
       --muted: #5c6866;
       --accent: #1f9e75;
+      --accent-dark: #ffffff;
       --accent2: #d9775b;
-      --line: rgba(29, 38, 36, 0.15);
+      --base: #eef8f3;
+      --bar: rgba(238, 248, 243, 0.7);
+      --drawer: rgba(238, 248, 243, 0.75);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -57,7 +63,17 @@
       align-items: center;
       justify-content: space-between;
       padding: 14px 20px;
+      isolation: isolate;
+    }
+
+    .top::before {
+      content: "";
+      position: absolute;
+      inset: 0;
       background: var(--bar);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: -1;
     }
 
     .name {
@@ -270,6 +286,12 @@
       .catch(() => {
         document.getElementById("list").textContent = "Could not load projects.json.";
       });
+
+      (function () {
+        const saved = localStorage.getItem("theme");
+          const preferred = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", saved || preferred);
+      })();
   </script>
 </body>
 </html>

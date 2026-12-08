@@ -22,6 +22,8 @@
       --accent: #66dbb0;
       --accent2: #f2a58c;
       --line: rgba(214, 220, 217, 0.15);
+      --bar: rgba(13, 33, 26, 0.7);
+      --drawer: rgba(13, 33, 26, 0.75);
     }
 
     :root[data-theme="light"] {
@@ -33,6 +35,8 @@
       --accent: #1f9e75;
       --accent2: #d9775b;
       --line: rgba(29, 38, 36, 0.15);
+      --bar: rgba(238, 248, 243, 0.7);
+      --drawer: rgba(238, 248, 243, 0.75);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -57,7 +61,17 @@
       align-items: center;
       justify-content: space-between;
       padding: 14px 20px;
+      isolation: isolate;
+    }
+
+    .top::before {
+      content: "";
+      position: absolute;
+      inset: 0;
       background: var(--bar);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: -1;
     }
 
     .name {
@@ -178,12 +192,16 @@
       padding: 0;
       border: none;
       border-left: 1px solid var(--accent);
-      background: var(--panel);
+      background: var(--drawer);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
       color: var(--text);
     }
 
     dialog::backdrop {
-      background: rgba(0, 0, 0, 0.4);
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
     }
 
     .post img {
@@ -363,6 +381,12 @@
       .catch(() => {
         document.getElementById("posts").textContent = "Could not load posts.";
       });
+
+      (function () {
+        const saved = localStorage.getItem("theme");
+        const preferred = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", saved || preferred);
+      })();
   </script>
 </body>
 </html>
