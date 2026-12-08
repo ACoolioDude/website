@@ -4,51 +4,50 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta property="og:site_name" content="ACoolioDude">
-  <meta property="og:title" content="ACoolioDude's personal website">
-  <meta property="og:description" content="What i use as daily?">
-  <meta property="og:url" content="https://acooliodude.dev/uses/">
+  <meta property="og:title" content="What I use | ACoolioDude">
+  <meta property="og:description" content="What I use as daily?">
+  <meta property="og:url" content="https://acooliodude.dev/usage/">
   <meta property="og:image" content="https://acooliodude.dev/src/bg/embed-usage.png">
   <meta name="theme-color" content="#24624B">
   <title>What I use | ACoolioDude</title>
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/png" href="src/icons/icon.png">
+  <link rel="icon" type="image/png" href="/src/icons/icon.png">
   <style>
     :root {
       --bg-grad: linear-gradient(160deg, #0D211A 0%, #24624B 100%);
-      --bar: rgba(13, 33, 26, 0.92);
+      --base: #0D211A;
+      --bar: rgba(13, 33, 26, 0.7);
       --text: #d6dcd9;
       --muted: #8a9693;
       --accent: #66dbb0;
-      --accent-dark: #03332a;
       --accent2: #f2a58c;
-      --base: #0D211A;
-      --bar: rgba(13, 33, 26, 0.7);
-      --drawer: rgba(13, 33, 26, 0.75);
+      --line: rgba(214, 220, 217, 0.15);
     }
 
     :root[data-theme="light"] {
       --bg-grad: linear-gradient(160deg, #eef8f3 0%, #bfe6d4 100%);
-      --bar: rgba(238, 248, 243, 0.92);
+      --base: #eef8f3;
+      --bar: rgba(238, 248, 243, 0.7);
       --text: #1d2624;
       --muted: #5c6866;
       --accent: #1f9e75;
-      --accent-dark: #ffffff;
       --accent2: #d9775b;
-      --base: #eef8f3;
-      --bar: rgba(238, 248, 243, 0.7);
-      --drawer: rgba(238, 248, 243, 0.75);
+      --line: rgba(29, 38, 36, 0.15);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    body {
+    html {
       background: var(--bg-grad);
+      background-color: var(--base);
+      min-height: 100%;
+    }
+
+    body {
       color: var(--text);
       font-family: "JetBrains Mono", "Fira Code", monospace;
       line-height: 1.6;
       min-height: 100vh;
-      display: flex;
-      justify-content: center;
     }
 
     .top {
@@ -74,14 +73,6 @@
       z-index: -1;
     }
 
-    .back {
-      color: var(--accent2);
-      text-decoration: none;
-      border: 2px solid var(--accent2);
-      padding: 8px 18px;
-      border-radius: 8px;
-    }
-
     .name {
       display: flex;
       align-items: center;
@@ -99,106 +90,89 @@
       object-fit: contain;
     }
 
+    .back {
+      color: var(--accent2);
+      border: 1px solid var(--accent2);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
     main {
       width: 100%;
-      max-width: 800px;
+      max-width: 640px;
       margin: 0 auto;
-      padding: 88px 20px 48px;
+      padding: 120px 20px 64px;
     }
 
     h1 {
       color: var(--accent);
       font-family: system-ui, sans-serif;
-      font-size: 3rem;
+      font-size: clamp(2.4rem, 10vw, 3.4rem);
       font-weight: 700;
-      margin: 32px 0 32px;
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    section { margin-bottom: 52px; }
+
+    h2 {
+      color: var(--accent);
+      font-family: system-ui, sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding-bottom: 10px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--line);
       text-align: center;
     }
 
-    .uses {
-      list-style: none;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 24px 16px;
-      justify-content: center;
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 28px 16px;
     }
 
-    .uses li {
+    .item {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      width: 100px;
+      text-decoration: none;
+      color: var(--text);
+      gap: 10px;
     }
 
-    .uses img {
+    .item img {
       width: 64px;
       height: 64px;
       object-fit: contain;
-      margin-bottom: 10px;
     }
 
-    .cat {
-      font-size: 0.75rem;
-      color: var(--accent);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .val {
-      font-size: 0.9rem;
-      word-break: break-word;
-    }
-
-    .uses a.val {
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    .uses a.val:hover {
-      color: var(--accent);
-      text-decoration: underline;
-    }
-
-    .note {
-      margin-top: 40px;
-      font-size: 0.95rem;
-      color: var(--text);
-      text-align: center;
-    }
+    .item-name { font-size: 0.95rem; font-weight: 600; }
+    .item-sub { color: var(--muted); font-size: 0.8rem; }
+    .item:hover .item-name { color: var(--accent); }
 
     footer {
-      position: fixed;
-      bottom: 16px;
-      left: 0;
-      right: 0;
+      margin-top: 24px;
       font-size: 0.9rem;
       color: var(--muted);
       text-align: center;
-      pointer-events: none;
     }
 
     @media (max-width: 600px) {
-    .top {
-      padding: 12px 14px;
-      gap: 6px;
+      .top { padding: 12px 14px; gap: 6px; }
+      .name { font-size: 1rem; }
+      .icon { width: 28px; height: 28px; }
+      .back { padding: 5px 10px; font-size: 0.85rem; }
+      main { padding: 110px 16px 48px; }
+      .grid { grid-template-columns: repeat(3, 1fr); gap: 24px 8px; }
+      .item img { width: 56px; height: 56px; }
     }
-
-    .name {
-      font-size: 1rem;
-    }
-
-    .icon {
-      width: 28px;
-      height: 28px;
-    }
-
-    .back {
-      padding: 5px 10px;
-      font-size: 0.85rem;
-    }
-  }
   </style>
 </head>
 <body>
@@ -207,64 +181,105 @@
       <img class="icon" src="/src/icons/icon.png" alt="">
       acooliodude
     </span>
-    <a class="back" href="../">← Back</a>
+    <a class="back" href="/">← Back</a>
   </div>
 
   <main>
     <h1>What I use</h1>
 
-    <ul class="uses">
-      <li>
-        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Nix_snowflake.svg/1280px-Nix_snowflake.svg.png?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail" alt="NixOS">
-        <span class="cat">OS</span>
-        <a class="val" href="https://nixos.org/" target="_blank" rel="noopener">NixOS</a>
-      </li>
-      <li>
-        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Hyprland_Logo_Icon.svg/960px-Hyprland_Logo_Icon.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20260206074550" alt="Hyprland">
-        <span class="cat">Wayland compositor</span>
-        <a class="val" href="https://hypr.land/" target="_blank" rel="noopener">Hyprland</a>
-      </li>
-      <li>
-        <img src="https://docs.noctalia.dev/noctalia.svg" alt="Noctalia">
-        <span class="cat">Shell</span>
-        <a class="val" href="https://docs.noctalia.dev/noctalia/" target="_blank" rel="noopener">Noctalia</a>
-      </li>
-      <li>
-        <img src="/src/icons/foot.png" alt="Foot">
-        <span class="cat">Terminal</span>
-        <a class="val" href="https://codeberg.org/dnkl/foot" target="_blank" rel="noopener">Foot</a>
-      </li>
-      <li>
-        <img src="https://fishshell.com/assets/img/Terminal_Logo_CRT_4.svg" alt="Fish">
-        <span class="cat">Shell</span>
-        <a class="val" href="https://fishshell.com/" target="_blank" rel="noopener">Fish</a>
-      </li>
-      <li>
-        <img src="https://vscodium.com/img/codium_cnl.svg" alt="VSCodium">
-        <span class="cat">Editor</span>
-        <a class="val" href="https://vscodium.com/" target="_blank" rel="noopener">VSCodium</a>
-      </li>
-      <li>
-        <img src="https://helium.computer/favicon.png" alt="Helium">
-        <span class="cat">Browser</span>
-          <a class="val" href="https://helium.computer/" target="_blank" rel="noopener">Helium</a>
-      </li>
-      <li>
-        <img src="/src/icons/thunar.png" alt="Thunar">
-        <span class="cat">File manager</span>
-        <a class="val" href="https://docs.xfce.org/xfce/thunar/start" target="_blank" rel="noopener">Thunar</a>
-      </li>
-    </ul>
+    <section>
+      <h2>System</h2>
+      <div class="grid">
+        <a class="item" href="https://nixos.org/" target="_blank" rel="noopener">
+          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Nix_snowflake.svg/1280px-Nix_snowflake.svg.png" alt="NixOS">
+          <span class="item-name">NixOS</span>
+          <span class="item-sub">OS</span>
+        </a>
+        <a class="item" href="https://fishshell.com/" target="_blank" rel="noopener">
+          <img src="https://fishshell.com/assets/img/Terminal_Logo_CRT_4.svg" alt="Fish">
+          <span class="item-name">Fish</span>
+          <span class="item-sub">Shell</span>
+        </a>
+        <a class="item" href="https://codeberg.org/dnkl/foot" target="_blank" rel="noopener">
+          <img src="/src/icons/foot.png" alt="Foot">
+          <span class="item-name">Foot</span>
+          <span class="item-sub">Terminal</span>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Desktop</h2>
+      <div class="grid">
+        <a class="item" href="https://hypr.land/" target="_blank" rel="noopener">
+          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Hyprland_Logo_Icon.svg/960px-Hyprland_Logo_Icon.svg.png" alt="Hyprland">
+          <span class="item-name">Hyprland</span>
+          <span class="item-sub">Wayland compositor</span>
+        </a>
+        <a class="item" href="https://docs.noctalia.dev/noctalia/" target="_blank" rel="noopener">
+          <img src="https://docs.noctalia.dev/noctalia.svg" alt="Noctalia">
+          <span class="item-name">Noctalia</span>
+          <span class="item-sub">Shell</span>
+        </a>
+        <a class="item" href="https://docs.xfce.org/xfce/thunar/start" target="_blank" rel="noopener">
+          <img src="/src/icons/thunar.png" alt="Thunar">
+          <span class="item-name">Thunar</span>
+          <span class="item-sub">File manager</span>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Apps</h2>
+      <div class="grid">
+        <a class="item" href="https://helium.computer/" target="_blank" rel="noopener">
+          <img src="https://helium.computer/favicon.png" alt="Helium">
+          <span class="item-name">Helium</span>
+          <span class="item-sub">Browser</span>
+        </a>
+        <a class="item" href="https://vscodium.com/" target="_blank" rel="noopener">
+          <img src="https://vscodium.com/img/codium_cnl.svg" alt="VSCodium">
+          <span class="item-name">VSCodium</span>
+          <span class="item-sub">Editor</span>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Devices</h2>
+      <div class="grid">
+      <a class="item" href="https://www.samsung.com/us/smartphones/galaxy-s26/" target="_blank" rel="noopener">
+        <img src="https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s26.jpg" alt="S26">
+        <span class="item-name">Samsung Galaxy S26</span>
+        <span class="item-sub">Phone</span>
+      </a>
+      <a class="item" href="https://psref.lenovo.com/Product/IdeaPad/IdeaPad_Slim_3_14IAN8" target="_blank" rel="noopener">
+        <img src="https://psrefstuff.lenovo.com/syspool/Sys/Image/IdeaPad/IdeaPad_Slim_3_14IAN8/Compressedimage/IdeaPad_Slim_3_14IAN8_CT2_06.png" alt="S26">
+        <span class="item-name">Lenovo IdeaPad Slim 3 14IAN8</span>
+        <span class="item-sub">Laptop</span>
+      </a>
+      <a class="item" href="https://www.razer.com/gaming-mice/razer-deathadder-essential" target="_blank" rel="noopener">
+        <img src="https://gzhls.at/pix/c9/f5/c9f5e66776b3f6a4-m.webp" alt="S26">
+        <span class="item-name">Razer DeadTheater Essential</span>
+        <span class="item-sub">Mouse</span>
+      </a>
+      <a class="item" href="https://www.razer.com/gaming-headsets/razer-blackshark-v2-x" target="_blank" rel="noopener">
+        <img src="https://assets3.razerzone.com/nMNvcjjwC7SEc5WWK8yWFmKwxJU=/300x300/https%3A%2F%2Fmedias-p1.phoenix.razer.com%2Fsys-master-phoenix-images-container%2Fh87%2Fh82%2F9807445884958%2F240820-Razer-BlackShark-V2-X-500x500.png" alt="S26">
+        <span class="item-name">Razer BlackShark V2 X</span>
+        <span class="item-sub">Headphone</span>
+      </a>
+      </div>
+    </section>
 
     <footer>2026 @ACoolioDude</footer>
   </main>
 
   <script>
-  (function () {
-    const saved = localStorage.getItem("theme");
-    const preferred = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", saved || preferred);
-  })();
-</script>
+    (function () {
+      const saved = localStorage.getItem("theme");
+      const preferred = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", saved || preferred);
+    })();
+  </script>
 </body>
 </html>
