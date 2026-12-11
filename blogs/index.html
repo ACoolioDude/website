@@ -6,43 +6,55 @@
   <meta property="og:site_name" content="ACoolioDude">
   <meta property="og:title" content="ACoolioDude's personal website">
   <meta property="og:description" content="Read blogs anytime">
-  <meta property="og:url" content="https://acooliodude.dev/blogs/">
+  <meta property="og:url" content="https://acooliodude.dev/blog/">
   <meta property="og:image" content="https://acooliodude.dev/src/bg/embed.png">
   <meta name="theme-color" content="#24624B">
   <title>My blogs | ACoolioDude</title>
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/png" href="src/icons/icon.png">
+  <link rel="icon" type="image/png" href="/src/icons/icon.png">
   <style>
     :root {
       --bg-grad: linear-gradient(160deg, #0D211A 0%, #24624B 100%);
-      --bar: rgba(13, 33, 26, 0.92);
+      --base: #0D211A;
+      --bar: rgba(13, 33, 26, 0.7);
+      --drawer: rgba(13, 33, 26, 0.75);
       --panel: #0D211A;
       --text: #d6dcd9;
       --muted: #8a9693;
       --accent: #66dbb0;
       --accent2: #f2a58c;
       --line: rgba(214, 220, 217, 0.15);
-      --bar: rgba(13, 33, 26, 0.7);
-      --drawer: rgba(13, 33, 26, 0.75);
     }
 
     :root[data-theme="light"] {
       --bg-grad: linear-gradient(160deg, #eef8f3 0%, #bfe6d4 100%);
-      --bar: rgba(238, 248, 243, 0.92);
+      --base: #eef8f3;
+      --bar: rgba(238, 248, 243, 0.7);
+      --drawer: rgba(238, 248, 243, 0.75);
       --panel: #eef8f3;
       --text: #1d2624;
       --muted: #5c6866;
       --accent: #1f9e75;
       --accent2: #d9775b;
       --line: rgba(29, 38, 36, 0.15);
-      --bar: rgba(238, 248, 243, 0.7);
-      --drawer: rgba(238, 248, 243, 0.75);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    body {
+    html {
       background: var(--bg-grad);
+      background-color: var(--base);
+      min-height: 100%;
+      scrollbar-gutter: stable;
+    }
+
+    html.panel-open,
+    html.panel-open body {
+      overflow: hidden;
+      height: 100%;
+    }
+
+    body {
       color: var(--text);
       font-family: "JetBrains Mono", "Fira Code", monospace;
       line-height: 1.6;
@@ -108,7 +120,7 @@
     main {
       width: 100%;
       max-width: 640px;
-      padding: 88px 20px 48px;
+      padding: 120px 20px 48px;
     }
 
     h1 {
@@ -130,6 +142,7 @@
     }
 
     .card {
+      position: relative;
       display: block;
       width: 100%;
       text-align: left;
@@ -152,6 +165,7 @@
       align-items: flex-start;
       flex-wrap: wrap;
       gap: 12px 16px;
+      padding-right: 60px;
     }
 
     .card-title {
@@ -177,11 +191,26 @@
       line-height: 1.6;
     }
 
+    .card-img {
+      position: absolute;
+      top: 56px;
+      right: 16px;
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
     footer {
-      margin-top: 48px;
+      position: fixed;
+      bottom: 16px;
+      left: 0;
+      right: 0;
       font-size: 0.9rem;
       color: var(--muted);
       text-align: center;
+      pointer-events: none;
     }
 
     dialog {
@@ -202,21 +231,6 @@
       background: rgba(0, 0, 0, 0.3);
       backdrop-filter: blur(3px);
       -webkit-backdrop-filter: blur(3px);
-    }
-
-    .post img {
-      display: block;
-      max-width: 100%;
-      height: auto;
-      border-radius: 10px;
-      margin: 24px 0;
-    }
-
-    .post figcaption {
-      color: var(--muted);
-      font-size: 0.85rem;
-      margin-top: -12px;
-      margin-bottom: 24px;
     }
 
     .sheet-top {
@@ -274,36 +288,30 @@
       margin-bottom: 20px;
     }
 
-    html.panel-open,
-    html.panel-open body {
-      overflow: hidden;
-      height: 100%;
+    .post img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      margin: 24px 0;
     }
 
-    footer {
-      position: fixed;
-      bottom: 16px;
-      left: 0;
-      right: 0;
-      font-size: 0.9rem;
+    .post figcaption {
       color: var(--muted);
-      text-align: center;
-      pointer-events: none;
+      font-size: 0.85rem;
+      margin-top: -12px;
+      margin-bottom: 24px;
     }
 
     @media (max-width: 600px) {
-    .top {
-      padding: 10px 12px;
+      .top { padding: 10px 12px; }
+      main { padding: 110px 16px 40px; }
+      .card { padding: 20px; }
+      .card-top { padding-right: 52px; }
+      .card-title { max-width: 100%; }
+      .card-img { top: 14px; right: 14px; width: 38px; height: 38px; }
+      .post { padding: 24px 20px 64px; }
     }
-
-    main {
-      padding: 88px 16px 40px;
-    }
-
-    .card { padding: 20px; }
-    .card-title { max-width: 100%; }
-    .post { padding: 24px 20px 64px; }
-  }
   </style>
 </head>
 <body>
@@ -331,21 +339,13 @@
   <script>
     const ICON_CAL = '<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>';
 
+    const root = document.documentElement;
     const panel = document.getElementById("post-panel");
     const body = document.getElementById("post-body");
 
     document.getElementById("close-post").addEventListener("click", () => panel.close());
-
-    async function openPost(file) {
-      const html = await fetch(file).then(r => r.text());
-      body.innerHTML = html;
-      panel.showModal();
-      panel.scrollTop = 0;
-    }
-
-    const root = document.documentElement;
-
     panel.addEventListener("close", () => root.classList.remove("panel-open"));
+
     async function openPost(file) {
       const html = await fetch(file).then(r => r.text());
       body.innerHTML = html;
@@ -353,8 +353,6 @@
       root.classList.add("panel-open");
       panel.scrollTop = 0;
     }
-
-    document.getElementById("close-post").addEventListener("click", () => panel.close());
 
     fetch("posts.json")
       .then(r => r.json())
@@ -375,6 +373,15 @@
           card.querySelector(".card-date span").textContent = p.date;
           card.querySelector(".card-sub").textContent = p.summary;
           card.addEventListener("click", () => openPost(p.file));
+
+          if (p.image) {
+            const img = document.createElement("img");
+            img.className = "card-img";
+            img.src = p.image;
+            img.alt = "";
+            card.appendChild(img);
+          }
+
           list.appendChild(card);
         }
       })
@@ -382,11 +389,11 @@
         document.getElementById("posts").textContent = "Could not load posts.";
       });
 
-      (function () {
-        const saved = localStorage.getItem("theme");
-        const preferred = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", saved || preferred);
-      })();
+    (function () {
+      const saved = localStorage.getItem("theme");
+      const preferred = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      root.setAttribute("data-theme", saved || preferred);
+    })();
   </script>
 </body>
 </html>

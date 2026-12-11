@@ -1,9 +1,18 @@
 [
   {
+    "title": "Third blog",
+    "summary": "My git is ready for usage..",
+    "date": "December 11th 2026",
+    "readTime": "A 3 minute reading",
+    "image": "https://git-scm.com/images/logos/downloads/Git-Icon-1788C.svg",
+    "file": "posts/post3.html"
+  },
+  {
     "title": "Second blog",
-    "summary": "The actual blog this time.",
+    "summary": "The actual blog this time",
     "date": "December 6th 2026",
     "readTime": "A 2 minute reading",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Tux.svg/960px-Tux.svg.png",
     "file": "posts/post2.html"
   },
   {
@@ -11,6 +20,7 @@
     "summary": "First ever made blog.",
     "date": "December 6th 2026",
     "readTime": "A minute read",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Kaidan_logo.svg/960px-Kaidan_logo.svg.png",
     "file": "posts/hello.html"
   }
 ]
