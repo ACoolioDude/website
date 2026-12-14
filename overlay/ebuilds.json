@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14 17:34 UTC",
+  "updated": "2026-12-14 23:27 UTC",
   "repo": "https://codeberg.org/ACoolioDude/acooliodude-overlay",
   "packages": [
     {
@@ -44,6 +44,20 @@
       ]
     },
     {
+      "category": "dev-python",
+      "package": "desktop-entry-lib",
+      "versions": [
+        "5.0"
+      ]
+    },
+    {
+      "category": "dev-python",
+      "package": "ftputil",
+      "versions": [
+        "5.2.0"
+      ]
+    },
+    {
       "category": "fnf-engines",
       "package": "codename-engine",
       "versions": [
@@ -83,7 +97,7 @@
       "category": "games-action",
       "package": "horizon-launcher-bin",
       "versions": [
-        "0.2.58"
+        "0.2.109"
       ]
     },
     {
@@ -114,6 +128,20 @@
       "package": "any-ps5",
       "versions": [
         "9999"
+      ]
+    },
+    {
+      "category": "games-util",
+      "package": "steam-appimage",
+      "versions": [
+        "1.0.0.87_p3"
+      ]
+    },
+    {
+      "category": "gui-apps",
+      "package": "gearlever",
+      "versions": [
+        "4.6.2"
       ]
     },
     {
