@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06 02:43 UTC",
+  "updated": "2026-12-14 17:34 UTC",
   "repo": "https://codeberg.org/ACoolioDude/acooliodude-overlay",
   "packages": [
     {
@@ -199,7 +199,7 @@
       "category": "media-gfx",
       "package": "artcraft-launcher",
       "versions": [
-        "0.19.2"
+        "0.20.9"
       ]
     },
     {
@@ -235,7 +235,7 @@
       "category": "net-im",
       "package": "fluxer-bin",
       "versions": [
-        "2026.1124.64728-r1"
+        "2026.1213.55125"
       ]
     },
     {
