@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14 23:27 UTC",
+  "updated": "2026-12-15 19:04 UTC",
   "repo": "https://codeberg.org/ACoolioDude/acooliodude-overlay",
   "packages": [
     {
@@ -55,6 +55,13 @@
       "package": "ftputil",
       "versions": [
         "5.2.0"
+      ]
+    },
+    {
+      "category": "dev-util",
+      "package": "opencode-desktop",
+      "versions": [
+        "2.5.1"
       ]
     },
     {
