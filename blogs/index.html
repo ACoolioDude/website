@@ -336,27 +336,64 @@
     <article class="post" id="post-body"></article>
   </dialog>
 
-  <script>
+    <script>
     const ICON_CAL = '<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>';
 
     const root = document.documentElement;
     const panel = document.getElementById("post-panel");
     const body = document.getElementById("post-body");
+    const BASE_PATH = "/blogs/";
 
-    document.getElementById("close-post").addEventListener("click", () => panel.close());
-    panel.addEventListener("close", () => root.classList.remove("panel-open"));
+    function extractPostUrl(doc, file) {
+      const ogUrl = doc.querySelector('meta[property="og:url"]')?.getAttribute("content");
+      if (ogUrl) {
+        try {
+          return new URL(ogUrl, location.origin).pathname;
+        } catch {}
+      }
+      const slug = file.replace(/\/?index\.html$/, "").replace(/\.html$/, "").replace(/^\/+/, "");
+      return `${BASE_PATH}${slug}/`;
+    }
 
-    async function openPost(file) {
-      const html = await fetch(file).then(r => r.text());
-      body.innerHTML = html;
+    document.getElementById("close-post").addEventListener("click", () => {
+      panel.close();
+    });
+
+    panel.addEventListener("close", () => {
+      root.classList.remove("panel-open");
+      if (location.pathname !== BASE_PATH) {
+        history.pushState({}, "", BASE_PATH);
+      }
+    });
+
+    async function openPost(file, push = true) {
+      const fetchUrl = new URL(file, location.origin + BASE_PATH);
+      const html = await fetch(fetchUrl).then(r => r.text());
+
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const postUrl = extractPostUrl(doc, file);
+
+      body.innerHTML = doc.body.innerHTML;
       panel.showModal();
       root.classList.add("panel-open");
       panel.scrollTop = 0;
+
+      if (push) {
+        history.pushState({ file }, "", postUrl);
+      }
     }
+
+    window.addEventListener("popstate", (e) => {
+      if (e.state?.file) {
+        openPost(e.state.file, false);
+      } else if (panel.open) {
+        panel.close();
+      }
+    });
 
     fetch("posts.json")
       .then(r => r.json())
-      .then(posts => {
+      .then(async (posts) => {
         const list = document.getElementById("posts");
         for (const p of posts) {
           const card = document.createElement("button");
@@ -383,6 +420,17 @@
           }
 
           list.appendChild(card);
+        }
+
+        if (location.pathname !== BASE_PATH) {
+          for (const p of posts) {
+            const html = await fetch(new URL(p.file, location.origin + BASE_PATH)).then(r => r.text());
+            const doc = new DOMParser().parseFromString(html, "text/html");
+            if (extractPostUrl(doc, p.file) === location.pathname) {
+              openPost(p.file, false);
+              break;
+            }
+          }
         }
       })
       .catch(() => {
