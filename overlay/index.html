@@ -15,28 +15,44 @@
   <style>
     :root {
       --bg-grad: linear-gradient(160deg, #0D211A 0%, #24624B 100%);
-      --bar: rgba(13, 33, 26, 0.92);
+      --base: #0D211A;
+      --bar: rgba(13, 33, 26, 0.78);
+      --panel: #0f261e;
+      --panel-alt: rgba(255, 255, 255, 0.035);
+      --row-hover: rgba(102, 219, 176, 0.09);
       --text: #d6dcd9;
       --muted: #8a9693;
       --accent: #66dbb0;
       --accent-dark: #03332a;
       --accent2: #f2a58c;
-      --base: #0D211A;
-      --bar: rgba(13, 33, 26, 0.7);
-      --drawer: rgba(13, 33, 26, 0.75);
+      --line: rgba(214, 220, 217, 0.16);
+      --kw-stable-bg: rgba(102, 219, 176, 0.2);
+      --kw-stable-fg: #66dbb0;
+      --kw-testing-bg: rgba(242, 201, 76, 0.22);
+      --kw-testing-fg: #f2c94c;
+      --kw-masked-bg: rgba(242, 119, 119, 0.2);
+      --kw-masked-fg: #f27777;
     }
 
     :root[data-theme="light"] {
       --bg-grad: linear-gradient(160deg, #eef8f3 0%, #bfe6d4 100%);
-      --bar: rgba(238, 248, 243, 0.92);
+      --base: #eef8f3;
+      --bar: rgba(238, 248, 243, 0.8);
+      --panel: #f5fbf8;
+      --panel-alt: rgba(0, 0, 0, 0.03);
+      --row-hover: rgba(31, 158, 117, 0.09);
       --text: #1d2624;
       --muted: #5c6866;
       --accent: #1f9e75;
       --accent-dark: #ffffff;
       --accent2: #d9775b;
-      --base: #eef8f3;
-      --bar: rgba(238, 248, 243, 0.7);
-      --drawer: rgba(238, 248, 243, 0.75);
+      --line: rgba(29, 38, 36, 0.16);
+      --kw-stable-bg: rgba(31, 158, 117, 0.18);
+      --kw-stable-fg: #136e50;
+      --kw-testing-bg: rgba(217, 155, 38, 0.22);
+      --kw-testing-fg: #8c5c00;
+      --kw-masked-bg: rgba(209, 67, 67, 0.18);
+      --kw-masked-fg: #9c2424;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -46,6 +62,13 @@
       background-color: var(--base);
       background-attachment: fixed;
       min-height: 100%;
+      scrollbar-gutter: stable;
+    }
+
+    html.panel-open,
+    html.panel-open body {
+      overflow: hidden;
+      height: 100%;
     }
 
     body {
@@ -58,21 +81,16 @@
 
     .top {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       z-index: 20;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between;
       padding: 14px 20px;
       isolation: isolate;
     }
 
     .top::before {
       content: "";
-      position: absolute;
-      inset: 0;
+      position: absolute; inset: 0;
       background: var(--bar);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
@@ -84,70 +102,381 @@
       color: var(--text); font-family: system-ui, sans-serif;
       font-size: 1.1rem; font-weight: 600;
     }
+
     .icon { width: 36px; height: 36px; object-fit: contain; }
+
     .back {
       color: var(--accent2); border: 1px solid var(--accent2);
-      padding: 6px 14px; border-radius: 8px; font-size: 0.9rem;
-      text-decoration: none; white-space: nowrap;
+      padding: 6px 14px; border-radius: 8px; font: inherit;
+      font-size: 0.9rem; text-decoration: none; white-space: nowrap;
+      background: none; cursor: pointer;
     }
 
     main {
       width: 100%;
-      max-width: 640px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 110px 20px 64px;
+      padding: 120px 20px 64px;
     }
 
-    h1 {
-      color: var(--accent); font-family: system-ui, sans-serif;
-      font-size: 2.2rem; font-weight: 700; margin-bottom: 18px;
+    .hero {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .hero h1 {
+      color: var(--text);
+      font-family: system-ui, sans-serif;
+      font-size: 2.35rem;
+      font-weight: 500;
+      line-height: 1.25;
+      margin-bottom: 26px;
+    }
+
+    .hero-count {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .search-group {
+      display: flex;
+      max-width: 680px;
+      margin: 0 auto;
     }
 
     .search {
-      width: 100%; font: inherit; font-size: 1rem;
-      padding: 12px 14px; border-radius: 8px;
-      border: 1px solid var(--line); background: var(--panel); color: var(--text);
+      flex: 1;
+      min-width: 0;
+      font: inherit;
+      font-size: 1rem;
+      padding: 12px 16px;
+      border-radius: 8px 0 0 8px;
+      border: 1px solid var(--line);
+      border-right: none;
+      background: var(--panel);
+      color: var(--text);
     }
-    .search:focus { outline: none; border-color: var(--accent); }
+    .search:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .search:focus + .search-btn {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
 
-    .meta { color: var(--muted); font-size: 0.85rem; margin: 14px 0 12px; }
+    .search-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 18px;
+      border-radius: 0 8px 8px 0;
+      border: 1px solid var(--line);
+      background: var(--panel-alt);
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .search-btn:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--row-hover);
+    }
+    .search-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
 
-    .pkg {
+    .search-hint {
+      max-width: 680px;
+      margin: 10px auto 0;
+      text-align: left;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      font-family: system-ui, sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-head h2 svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .list-table {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      overflow: hidden;
+    }
+
+    .pkg-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(210px, 280px) minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+      font: inherit;
+      color: var(--text);
+      background: transparent;
+      border: none;
       border-bottom: 1px solid var(--line);
+      padding: 11px 16px;
+      cursor: pointer;
+      transition: background 0.12s;
     }
-    .pkg summary {
-      list-style: none; cursor: pointer;
-      display: flex; align-items: center; gap: 10px;
-      padding: 14px 0; font-weight: 600;
+    .pkg-row:nth-child(even) { background: var(--panel-alt); }
+    .pkg-row:last-child { border-bottom: none; }
+    .pkg-row:hover { background: var(--row-hover); }
+
+    .pkg-row-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
       overflow-wrap: anywhere;
     }
-    .pkg summary::-webkit-details-marker { display: none; }
-    .pkg summary::before {
-      content: "›"; color: var(--muted); font-size: 1.2rem;
-      transition: transform 0.15s; display: inline-block; width: 12px;
-    }
-    .pkg[open] summary::before { transform: rotate(90deg); }
-    .pkg summary:hover { color: var(--accent); }
     .cat { color: var(--muted); font-weight: 400; }
 
-    .pkg-body { padding: 0 0 14px 22px; color: var(--muted); font-size: 0.9rem; }
-    .pkg-desc { color: var(--text); margin-bottom: 8px; }
-    .pkg-ver { margin-bottom: 8px; }
-    .pkg-body a { color: var(--accent); }
+    .pkg-row-desc {
+      color: var(--text);
+      font-size: 0.85rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
 
-    .empty { color: var(--muted); padding: 24px 0; }
+    .pkg-row-ver {
+      color: var(--muted);
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
 
+    .empty { color: var(--muted); padding: 24px 16px; text-align: center; font-size: 0.9rem; }
     footer { margin-top: 48px; font-size: 0.9rem; color: var(--muted); text-align: center; }
+
+    dialog {
+      margin: 0;
+      width: 100vw;
+      max-width: 100vw;
+      height: 100vh;
+      max-height: 100vh;
+      border: none;
+      background: var(--bg-grad);
+      background-color: var(--base);
+      color: var(--text);
+      padding: 0;
+      overflow-y: auto;
+    }
+
+    dialog::backdrop {
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    .sheet-top {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 20px;
+      background: var(--bar);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .pkg-page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+    }
+
+    .pkg-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 28px;
+    }
+
+    .pkg-title-wrap { min-width: 240px; }
+    .pkg-cat { font-size: 1.1rem; color: var(--muted); font-family: system-ui, sans-serif; }
+    .pkg-name {
+      font-family: system-ui, sans-serif;
+      font-size: 2.2rem; font-weight: 700; line-height: 1.15;
+      color: var(--text);
+    }
+    .pkg-short-desc { max-width: 480px; font-size: 0.95rem; color: var(--text); }
+    .pkg-home-link { display: inline-block; margin-top: 6px; color: var(--accent); text-decoration: none; font-size: 0.88rem; word-break: break-all; }
+    .pkg-home-link:hover { text-decoration: underline; }
+
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 230px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .section-title {
+      font-family: system-ui, sans-serif;
+      font-size: 1.25rem; font-weight: 600;
+      margin-bottom: 12px; color: var(--text);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      margin-bottom: 28px;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      text-align: center;
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    th:last-child, td:last-child { border-right: none; }
+    thead th {
+      background: var(--panel-alt);
+      font-family: system-ui, sans-serif;
+      font-weight: 600; color: var(--text);
+      white-space: nowrap;
+    }
+    th.col-ver, td.col-ver { text-align: left; white-space: nowrap; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 6px; border-radius: 4px;
+      font-size: 0.72rem; font-weight: 600;
+      margin-left: 8px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+    .badge-live {
+      background: rgba(102, 219, 176, 0.14);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .kw-stable { background: var(--kw-stable-bg); color: var(--kw-stable-fg); font-weight: 700; }
+    .kw-testing { background: var(--kw-testing-bg); color: var(--kw-testing-fg); font-weight: 700; }
+    .kw-masked { background: var(--kw-masked-bg); color: var(--kw-masked-fg); font-weight: 700; }
+
+    .meta-table {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      overflow: hidden;
+    }
+    .meta-row {
+      display: grid;
+      grid-template-columns: 160px minmax(0, 1fr);
+      border-bottom: 1px solid var(--line);
+    }
+    .meta-row:last-child { border-bottom: none; }
+    .meta-key {
+      padding: 11px 14px;
+      background: var(--panel-alt);
+      font-family: system-ui, sans-serif;
+      font-weight: 600; font-size: 0.88rem;
+      color: var(--text);
+      border-right: 1px solid var(--line);
+    }
+    .meta-val {
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      overflow-wrap: anywhere;
+    }
+    .meta-val a { color: var(--accent); text-decoration: none; }
+    .meta-val a:hover { text-decoration: underline; }
+
+    .use-pill {
+      display: inline-block;
+      padding: 2px 8px; margin: 2px 4px 2px 0;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      background: var(--panel-alt);
+      font-size: 0.8rem;
+    }
+
+    .resources-box {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      padding: 16px;
+    }
+    .resources-box h3 {
+      font-family: system-ui, sans-serif;
+      font-size: 1rem; font-weight: 600;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 10px;
+    }
+    .res-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem; }
+    .res-list a { color: var(--accent); text-decoration: none; white-space: nowrap; }
+    .res-list a:hover { text-decoration: underline; }
+
+    @media (max-width: 780px) {
+      .pkg-row {
+        grid-template-columns: 1fr auto;
+        gap: 4px 12px;
+      }
+      .pkg-row-desc {
+        grid-column: 1 / -1;
+        white-space: normal;
+      }
+      .pkg-grid { grid-template-columns: 1fr; }
+      .meta-row { grid-template-columns: 1fr; }
+      .meta-key { border-right: none; border-bottom: 1px solid var(--line); padding: 8px 14px; }
+    }
 
     @media (max-width: 600px) {
       .top { padding: 10px 12px; }
       .name { font-size: 0.95rem; }
       .icon { width: 28px; height: 28px; }
-      main { padding: 100px 16px 48px; }
-      h1 { font-size: 1.8rem; }
+      main { padding: 104px 14px 48px; }
+      .hero h1 { font-size: 1.75rem; }
+      .pkg-page { padding: 20px 14px 48px; }
+      .pkg-name { font-size: 1.8rem; }
     }
-
-    
   </style>
 </head>
 <body>
@@ -160,28 +489,230 @@
   </div>
 
   <main>
-    <h1>Gentoo ebuilds</h1>
-    <input class="search" id="search" type="search" placeholder="Search by package name…" aria-label="Search by package name">
-    <p class="meta" id="meta">Loading…</p>
-    <div id="list"></div>
+    <section class="hero">
+      <h1>acooliodude-overlay</h1>
+      <form class="search-group" id="search-form" role="search">
+        <input class="search" id="search" type="search" placeholder="Find Packages" aria-label="Find Packages">
+        <button class="search-btn" type="submit" aria-label="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5"/>
+          </svg>
+        </button>
+      </form>
+      <p class="search-hint">Search by category, package name, or description.</p>
+    </section>
+
+    <div class="section-head">
+      <h2>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+          <path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>
+        </svg>
+        Packages
+      </h2>
+      <p class="meta" id="meta">Loading…</p>
+    </div>
+
+    <div class="list-table" id="list"></div>
     <footer>2026 @ACoolioDude</footer>
   </main>
 
+  <dialog id="pkg-dialog">
+    <div class="sheet-top">
+      <span class="name">
+        <img class="icon" src="/src/icons/icon.png" alt="">
+        acooliodude.dev
+      </span>
+      <button class="back" id="close-dialog" type="button">← Packages</button>
+    </div>
+    <div class="pkg-page" id="pkg-detail"></div>
+  </dialog>
+
   <script>
     const REPO = "https://codeberg.org/ACoolioDude/acooliodude-overlay";
-    let all = [];
+    const BASE_PATH = "/overlay/";
+    const ARCHS = ["amd64", "arm64", "arm", "x86"];
 
+    let all = [];
+    let updated = "";
+
+    const root = document.documentElement;
     const list = document.getElementById("list");
     const search = document.getElementById("search");
+    const searchForm = document.getElementById("search-form");
     const meta = document.getElementById("meta");
+    const pkgCount = document.getElementById("pkg-count");
+    const dialog = document.getElementById("pkg-dialog");
+    const detail = document.getElementById("pkg-detail");
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function getKeywordCell(ver, pkg) {
+      const kwList = Array.isArray(pkg.keywords)
+        ? pkg.keywords
+        : (typeof pkg.keywords === "string" ? pkg.keywords.split(/\s+/) : []);
+
+      return ARCHS.map(arch => {
+        if (ver === "9999") return `<td title="live ebuild"></td>`;
+        if (kwList.includes(arch)) return `<td class="kw-stable" title="stable ${arch}">●</td>`;
+        if (kwList.includes("~" + arch)) return `<td class="kw-testing" title="testing ~${arch}">~</td>`;
+        if (kwList.includes("-" + arch)) return `<td class="kw-masked" title="masked -${arch}">-</td>`;
+        return `<td></td>`;
+      }).join("");
+    }
+
+    function openPackage(p, push = true) {
+      const pkgPath = `${p.category}/${p.package}`;
+      const repoPkgUrl = `${REPO}/src/branch/main/${pkgPath}`;
+      const gitLogUrl = `${REPO}/commits/branch/main/${pkgPath}`;
+      const homepage = p.homepage || "";
+      const useFlags = Array.isArray(p.use)
+        ? p.use
+        : (typeof p.use === "string" && p.use.trim() ? p.use.trim().split(/\s+/) : []);
+
+      const versionRows = (p.versions || []).map(v => {
+        const isLive = String(v) === "9999";
+        const ebuildLink = `${repoPkgUrl}/${p.package}-${encodeURIComponent(v)}.ebuild`;
+        return `
+          <tr>
+            <td class="col-ver">
+              <a href="${ebuildLink}" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;font-weight:700;">${escapeHtml(v)}</a>
+              ${isLive ? `<span class="badge badge-live">LIVE</span>` : ""}
+            </td>
+            ${getKeywordCell(String(v), p)}
+          </tr>
+        `;
+      }).join("");
+
+      const metaRows = [];
+      if (homepage) {
+        metaRows.push(`
+          <div class="meta-row">
+            <div class="meta-key">Homepage</div>
+            <div class="meta-val"><a href="${escapeHtml(homepage)}" target="_blank" rel="noopener">${escapeHtml(homepage)}</a></div>
+          </div>
+        `);
+      }
+      if (p.longdesc || p.desc) {
+        metaRows.push(`
+          <div class="meta-row">
+            <div class="meta-key">Description</div>
+            <div class="meta-val">${escapeHtml(p.longdesc || p.desc)}</div>
+          </div>
+        `);
+      }
+      if (useFlags.length) {
+        metaRows.push(`
+          <div class="meta-row">
+            <div class="meta-key">USE flags</div>
+            <div class="meta-val">${useFlags.map(u => `<span class="use-pill">${escapeHtml(u)}</span>`).join("")}</div>
+          </div>
+        `);
+      }
+      if (p.license) {
+        metaRows.push(`
+          <div class="meta-row">
+            <div class="meta-key">License</div>
+            <div class="meta-val">${escapeHtml(p.license)}</div>
+          </div>
+        `);
+      }
+      metaRows.push(`
+        <div class="meta-row">
+          <div class="meta-key">Maintainer</div>
+          <div class="meta-val">${escapeHtml(p.maintainer || "ACoolioDude")}</div>
+        </div>
+      `);
+
+      detail.innerHTML = `
+        <header class="pkg-header">
+          <div class="pkg-title-wrap">
+            <div class="pkg-cat">${escapeHtml(p.category)}/</div>
+            <div class="pkg-name">${escapeHtml(p.package)}</div>
+          </div>
+          ${(p.desc || homepage) ? `
+            <div>
+              ${p.desc ? `<div class="pkg-short-desc">${escapeHtml(p.desc)}</div>` : ""}
+              ${homepage ? `<a class="pkg-home-link" href="${escapeHtml(homepage)}" target="_blank" rel="noopener">${escapeHtml(homepage)}</a>` : ""}
+            </div>
+          ` : ""}
+        </header>
+
+        <div class="pkg-grid">
+          <div>
+            <h2 class="section-title">Available Versions</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th class="col-ver">Version</th>
+                    ${ARCHS.map(a => `<th>${a}</th>`).join("")}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${versionRows || `<tr><td colspan="${ARCHS.length + 1}" style="color:var(--muted);">No versions listed</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+
+            <h2 class="section-title">Package Metadata</h2>
+            <div class="meta-table">
+              ${metaRows.join("")}
+            </div>
+          </div>
+
+          <aside class="resources-box">
+            <h3>Resources</h3>
+            <ul class="res-list">
+              <li><a href="${repoPkgUrl}" target="_blank" rel="noopener">Codeberg repo ↗</a></li>
+              <li><a href="${gitLogUrl}" target="_blank" rel="noopener">Git commit log ↗</a></li>
+            </ul>
+          </aside>
+        </div>
+      `;
+
+      dialog.showModal();
+      root.classList.add("panel-open");
+      dialog.scrollTop = 0;
+
+      if (push) {
+        history.pushState({ pkg: pkgPath }, "", `${BASE_PATH}${pkgPath}/`);
+      }
+    }
+
+    document.getElementById("close-dialog").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("close", () => {
+      root.classList.remove("panel-open");
+      if (location.pathname !== BASE_PATH) {
+        history.pushState({}, "", BASE_PATH);
+      }
+    });
+
+    window.addEventListener("popstate", (e) => {
+      if (e.state?.pkg) {
+        const match = all.find(p => `${p.category}/${p.package}` === e.state.pkg);
+        if (match) openPackage(match, false);
+      } else if (dialog.open) {
+        dialog.close();
+      }
+    });
 
     function render() {
       const q = search.value.trim().toLowerCase();
       const shown = all.filter(p =>
-        !q || p.package.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)
+        !q ||
+        p.package.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q) ||
+        (p.desc && p.desc.toLowerCase().includes(q))
       );
 
-      meta.textContent = `${shown.length} of ${all.length} packages · updated ${updated}`;
+      if (pkgCount) pkgCount.textContent = all.length;
+      meta.textContent = `${shown.length} of ${all.length} · updated ${updated}`;
       list.innerHTML = "";
 
       if (!shown.length) {
@@ -190,53 +721,47 @@
       }
 
       for (const p of shown) {
-        const d = document.createElement("details");
-        d.className = "pkg";
+        const btn = document.createElement("button");
+        btn.className = "pkg-row";
+        btn.type = "button";
 
-        const s = document.createElement("summary");
+        const title = document.createElement("span");
+        title.className = "pkg-row-title";
         const cat = document.createElement("span");
         cat.className = "cat";
         cat.textContent = p.category + "/";
-        s.append(cat, p.package);
+        title.append(cat, p.package);
 
-        const body = document.createElement("div");
-        body.className = "pkg-body";
+        const desc = document.createElement("span");
+        desc.className = "pkg-row-desc";
+        desc.textContent = p.desc || "";
 
-        if (p.desc) {
-          const desc = document.createElement("div");
-          desc.className = "pkg-desc";
-          desc.textContent = p.desc;
-          body.appendChild(desc);
-        }
+        const ver = document.createElement("span");
+        ver.className = "pkg-row-ver";
+        ver.textContent = p.versions?.[0] || "";
 
-        const ver = document.createElement("div");
-        ver.className = "pkg-ver";
-        ver.textContent = "Versions: " + p.versions.join(", ");
-        body.appendChild(ver);
-
-        const link = document.createElement("a");
-        link.href = `${REPO}/src/branch/main/${p.category}/${p.package}`;
-        link.target = "_blank";
-        link.rel = "noopener";
-        link.textContent = "View ebuild →";
-        body.appendChild(link);
-
-        d.append(s, body);
-        list.appendChild(d);
+        btn.append(title, desc, ver);
+        btn.addEventListener("click", () => openPackage(p));
+        list.appendChild(btn);
       }
     }
 
-    let updated = "";
-
     fetch("ebuilds.json")
-    .then(r => r.json())
-    .then(data => { 
-      all = data.packages; 
-      updated = data.updated;
-      render();
-    }).catch(() => {
+      .then(r => r.json())
+      .then(data => {
+        all = data.packages;
+        updated = data.updated;
+        render();
+
+        const currentPath = location.pathname.replace(BASE_PATH, "").replace(/\/$/, "");
+        if (currentPath) {
+          const match = all.find(p => `${p.category}/${p.package}` === currentPath);
+          if (match) openPackage(match, false);
+        }
+      })
+      .catch(() => {
         meta.textContent = "Could not load ebuilds.json.";
-    });
+      });
 
     (function () {
       const saved = localStorage.getItem("theme");
@@ -245,6 +770,10 @@
     })();
 
     search.addEventListener("input", render);
+    searchForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      render();
+    });
   </script>
 </body>
 </html>
