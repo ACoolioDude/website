@@ -119,6 +119,10 @@
       padding: 120px 20px 64px;
     }
 
+    .back:focus {
+      outline: none;
+    }
+
     .hero {
       text-align: center;
       margin-bottom: 44px;
@@ -679,16 +683,15 @@
       dialog.showModal();
       root.classList.add("panel-open");
       dialog.scrollTop = 0;
-
       if (push) {
-        history.pushState({ pkg: pkgPath }, "", `${BASE_PATH}${pkgPath}/`);
+        history.pushState({ pkg: pkgPath }, "", `${BASE_PATH}#${pkgPath}`);
       }
     }
 
     document.getElementById("close-dialog").addEventListener("click", () => dialog.close());
     dialog.addEventListener("close", () => {
       root.classList.remove("panel-open");
-      if (location.pathname !== BASE_PATH) {
+      if (location.hash) {
         history.pushState({}, "", BASE_PATH);
       }
     });
@@ -753,7 +756,7 @@
         updated = data.updated;
         render();
 
-        const currentPath = location.pathname.replace(BASE_PATH, "").replace(/\/$/, "");
+        const currentPath = location.hash.replace(/^#/, "").replace(/\/$/, "");
         if (currentPath) {
           const match = all.find(p => `${p.category}/${p.package}` === currentPath);
           if (match) openPackage(match, false);
