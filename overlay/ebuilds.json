@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26 18:09 UTC",
+  "updated": "2026-12-30 02:48 UTC",
   "repo": "https://codeberg.org/ACoolioDude/acooliodude-overlay",
   "packages": [
     {
@@ -134,6 +134,24 @@
       ],
       "desc": "A Rust-rewrite of latest Minecraft version",
       "homepage": "https://playhorizon.dev/"
+    },
+    {
+      "category": "games-action",
+      "package": "mcpelauncher-linux",
+      "versions": [
+        "1.8.9"
+      ],
+      "desc": "Minecraft: Pocket Edition launcher for Linux",
+      "homepage": "https://github.com/minecraft-linux/mcpelauncher-manifest"
+    },
+    {
+      "category": "games-action",
+      "package": "mcpelauncher-linux-ui",
+      "versions": [
+        "1.8.9"
+      ],
+      "desc": "Minecraft: PE Linux launcher UI",
+      "homepage": "https://github.com/minecraft-linux/mcpelauncher-ui-manifest"
     },
     {
       "category": "games-action",
@@ -303,6 +321,15 @@
       ],
       "desc": "Open Source Tools and Models for Makers, Builders, and Creatives (binary)",
       "homepage": "https://getartcraft.com/ https://github.com/storytold/craft-launcher"
+    },
+    {
+      "category": "media-sound",
+      "package": "metrolist-desktop",
+      "versions": [
+        "14.2.1"
+      ],
+      "desc": "Material Design YouTube Music client for desktop",
+      "homepage": "https://github.com/MetrolistGroup/Metrolist"
     },
     {
       "category": "media-sound",
