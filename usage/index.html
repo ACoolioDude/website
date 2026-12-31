@@ -43,9 +43,33 @@
       min-height: 100%;
     }
 
+    @font-face {
+      font-family: "Maple Mono NF";
+      src: url("/src/resources/fonts/MapleMono-NF-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Maple Mono NF";
+      src: url("/src/resources/fonts/MapleMono-NF-Bold.ttf") format("truetype");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Maple Mono NF";
+      src: url("/src/resources/fonts/MapleMono-NF-Italic.ttf") format("truetype");
+      font-weight: 400;
+      font-style: italic;
+      font-display: swap;
+    }
+
     body {
       color: var(--text);
-      font-family: "JetBrains Mono", "Fira Code", monospace;
+      font-family: "Maple Mono NF", monospace;
       line-height: 1.6;
       min-height: 100vh;
     }
@@ -200,11 +224,6 @@
           <span class="item-name">Bash</span>
           <span class="item-sub">Shell</span>
         </a>
-        <a class="item" href="https://codeberg.org/dnkl/foot" target="_blank" rel="noopener">
-          <img src="/src/icons/foot.png" alt="Foot">
-          <span class="item-name">Foot</span>
-          <span class="item-sub">Terminal</span>
-        </a>
       </div>
     </section>
 
@@ -242,6 +261,27 @@
           <span class="item-name">VSCodium</span>
           <span class="item-sub">Editor</span>
         </a>
+        <a class="item" href="https://codeberg.org/dnkl/foot" target="_blank" rel="noopener">
+          <img src="/src/icons/foot.png" alt="Foot">
+          <span class="item-name">Foot</span>
+          <span class="item-sub">Terminal</span>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Stuff</h2>
+      <div class="grid">
+        <a class="item" href="https://haxe.org/" target="_blank" rel="noopener">
+          <img src="https://haxe.org/img/haxe-logo.svg" alt="Haxe">
+          <span class="item-name">Haxe</span>
+          <span class="item-sub">Programming language #1</span>
+        </a>
+        <a class="item" href="https://lua.org/" target="_blank" rel="noopener">
+          <img src="https://www.lua.org/images/luaa.gif" alt="Haxe">
+          <span class="item-name">Lua</span>
+          <span class="item-sub">Programming language #2</span>
+        </a>
       </div>
     </section>
 
@@ -271,7 +311,7 @@
       </div>
     </section>
 
-    <footer>2026 @ACoolioDude</footer>
+    <footer>2027 @ACoolioDude</footer>
   </main>
 
   <script>

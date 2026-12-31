@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30 02:48 UTC",
+  "updated": "2026-12-31 13:42 UTC",
   "repo": "https://codeberg.org/ACoolioDude/acooliodude-overlay",
   "packages": [
     {
@@ -125,6 +125,15 @@
       ],
       "desc": "Voxel sandbox game with a large render distance, procedurally generated content and some cool graphical effects.",
       "homepage": "https://github.com/PixelGuys/Cubyz"
+    },
+    {
+      "category": "games-action",
+      "package": "falcon",
+      "versions": [
+        "1.5.1"
+      ],
+      "desc": "A from-scratch C++20 / OpenGL reimplementation of the Minecraft Java Edition client (26.4)",
+      "homepage": "https://github.com/itarqos5/Falcon"
     },
     {
       "category": "games-action",
@@ -308,7 +317,7 @@
       "category": "media-gfx",
       "package": "artcraft-launcher",
       "versions": [
-        "0.21.0"
+        "0.21.3"
       ],
       "desc": "Open Source Tools and Models for Makers, Builders, and Creatives",
       "homepage": "https://getartcraft.com/ https://github.com/storytold/craft-launcher"
@@ -317,7 +326,7 @@
       "category": "media-gfx",
       "package": "artcraft-launcher-bin",
       "versions": [
-        "0.21.0"
+        "0.21.3"
       ],
       "desc": "Open Source Tools and Models for Makers, Builders, and Creatives (binary)",
       "homepage": "https://getartcraft.com/ https://github.com/storytold/craft-launcher"

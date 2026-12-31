@@ -1,29 +1,16 @@
-#!/usr/bin/env python3
-"""Fetch the list of ebuilds from Codeberg overlay."""
 import json
+import os
 import re
-import urllib.parse
-import urllib.request
+import subprocess
+import tempfile
 from datetime import datetime, timezone
+from pathlib import Path
 
 OWNER = "ACoolioDude"
 REPO = "acooliodude-overlay"
 REF = "main"
-API = f"https://codeberg.org/api/v1/repos/{OWNER}/{REPO}/contents"
-RAW = f"https://codeberg.org/{OWNER}/{REPO}/raw/branch/{REF}"
+REPO_URL = f"https://codeberg.org/{OWNER}/{REPO}.git"
 SKIP = {"metadata", "profiles", "eclass", "licenses", "scripts", "packages"}
-
-
-def list_dir(path=""):
-    url = f"{API}/{urllib.parse.quote(path)}?ref={REF}"
-    with urllib.request.urlopen(url, timeout=30) as resp:
-        return json.load(resp)
-
-
-def fetch_raw(path):
-    url = f"{RAW}/{urllib.parse.quote(path)}"
-    with urllib.request.urlopen(url, timeout=30) as resp:
-        return resp.read().decode("utf-8", errors="replace")
 
 
 def parse_var(text, var):
@@ -38,49 +25,63 @@ def parse_var(text, var):
 
 def main():
     packages = []
-    for cat in list_dir():
-        name = cat["name"]
-        if cat["type"] != "dir" or name.startswith(".") or name in SKIP:
-            continue
-        for pkg in list_dir(name):
-            if pkg["type"] != "dir":
-                continue
-            prefix = pkg["name"] + "-"
-            versions = []
-            ebuild_files = []
-            for f in list_dir(f"{name}/{pkg['name']}"):
-                if f["type"] == "file" and f["name"].endswith(".ebuild"):
-                    base = f["name"][: -len(".ebuild")]
-                    ver = base[len(prefix):] if base.startswith(prefix) else base
-                    versions.append(ver)
-                    ebuild_files.append((ver, f["name"]))
+    tmpdir = tempfile.mkdtemp(prefix="ebuilds-")
+    try:
+        repo_dir = Path(tmpdir) / "overlay"
+        subprocess.run(
+            ["git", "clone", "--depth", "1", "--branch", REF, REPO_URL, str(repo_dir)],
+            check=True,
+            env={**os.environ, "GIT_TERMINAL_PROMPT": "0"},
+        )
 
-            if not versions:
+        for cat_dir in sorted(repo_dir.iterdir()):
+            name = cat_dir.name
+            if not cat_dir.is_dir() or name.startswith(".") or name in SKIP:
                 continue
 
-            versions.sort()
-            non_live = [(v, fn) for v, fn in ebuild_files if v != "9999"]
-            _, target_file = sorted(non_live)[-1] if non_live else ebuild_files[0]
+            for pkg_dir in sorted(cat_dir.iterdir()):
+                if not pkg_dir.is_dir() or pkg_dir.name.startswith("."):
+                    continue
 
-            desc = ""
-            homepage = ""
-            try:
-                content = fetch_raw(f"{name}/{pkg['name']}/{target_file}")
-                desc = parse_var(content, "DESCRIPTION")
-                homepage = parse_var(content, "HOMEPAGE")
-            except Exception as exc:
-                print(f"Warning: could not fetch {name}/{pkg['name']}/{target_file}: {exc}")
+                prefix = pkg_dir.name + "-"
+                versions = []
+                ebuild_files = []
+                for f in pkg_dir.iterdir():
+                    if f.is_file() and f.name.endswith(".ebuild"):
+                        base = f.name[: -len(".ebuild")]
+                        ver = base[len(prefix) :] if base.startswith(prefix) else base
+                        versions.append(ver)
+                        ebuild_files.append((ver, f))
 
-            entry = {
-                "category": name,
-                "package": pkg["name"],
-                "versions": versions,
-            }
-            if desc:
-                entry["desc"] = desc
-            if homepage:
-                entry["homepage"] = homepage
-            packages.append(entry)
+                if not versions:
+                    continue
+
+                versions.sort()
+                non_live = [(v, p) for v, p in ebuild_files if v != "9999"]
+                _, target_path = sorted(non_live)[-1] if non_live else ebuild_files[0]
+
+                desc = ""
+                homepage = ""
+                try:
+                    content = target_path.read_text(encoding="utf-8", errors="replace")
+                    desc = parse_var(content, "DESCRIPTION")
+                    homepage = parse_var(content, "HOMEPAGE")
+                except Exception as exc:
+                    print(f"Warning: could not read {target_path}: {exc}")
+
+                entry = {
+                    "category": name,
+                    "package": pkg_dir.name,
+                    "versions": versions,
+                }
+                if desc:
+                    entry["desc"] = desc
+                if homepage:
+                    entry["homepage"] = homepage
+                packages.append(entry)
+
+    finally:
+        shutil.rmtree(tmpdir, ignore_errors=True)
 
     packages.sort(key=lambda p: (p["category"], p["package"]))
     data = {
