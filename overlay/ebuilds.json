@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31 13:42 UTC",
+  "updated": "2026-12-31 21:44 UTC",
   "repo": "https://codeberg.org/ACoolioDude/acooliodude-overlay",
   "packages": [
     {
@@ -288,10 +288,11 @@
       "category": "gui-wm",
       "package": "oxwc",
       "versions": [
+        "0.1.0",
         "9999"
       ],
       "desc": "OXWM for Wayland, no WLRoots",
-      "homepage": "https://github.com/tonybanters/oxwc"
+      "homepage": "https://oxwc.tonybtw.com/ https://github.com/tonybanters/oxwc https://gitbtw.com/tony/oxwc"
     },
     {
       "category": "gui-wm",
